@@ -1205,7 +1205,7 @@ html.night #memory #in::placeholder { color: #81878b; }
   #nav [data-p="rel"] { grid-area: 2 / 3; }
   #nav [data-p="art"] { grid-area: 2 / 4; }
   #nav [data-p="con"] { grid-area: 2 / 5; }
-  #nav [data-p="games"] { grid-area: 2 / 6; }
+  #nav [data-p="safeharm"] { grid-area: 2 / 6; }
   .pg:not(#p-home) { padding-top: var(--mobile-header); min-height: 100svh; }
   #memory, #discTitle, .bio-toggle { scroll-margin-top: calc(var(--mobile-header) + 12px); }
   section, footer { padding-inline: max(var(--gx), env(safe-area-inset-left)) max(var(--gx), env(safe-area-inset-right)); }
@@ -1384,12 +1384,96 @@ html.night #memory #in::placeholder { color: #81878b; }
   .w-bar .btn { min-width: 0; padding-inline: 6px; font-size: 13px; text-align: center; }
   #wKb .w-kr { gap: 3px; }
 }
+/* Промо Safeharm */
+.safeharm-stage {
+  display: grid;
+  place-items: center;
+  min-height: max(260px, calc(86vh - var(--mobile-header, 66px)));
+  min-height: max(260px, calc(86svh - var(--mobile-header, 66px)));
+  text-align: center;
+}
+.safeharm-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: clamp(24px, 5vw, 36px);
+  width: min(100%, 560px);
+  padding: clamp(42px, 9vw, 76px) 12px;
+}
+.safeharm-scene::before {
+  content: "";
+  position: absolute;
+  inset: -18% -3%;
+  z-index: -1;
+  background:
+    radial-gradient(var(--section-panel-pattern) 1px, transparent 1.5px) center / 15px 15px,
+    radial-gradient(ellipse at 50% 58%, color-mix(in srgb, var(--sky) 22%, transparent), transparent 68%);
+  -webkit-mask-image: radial-gradient(ellipse, #000 24%, transparent 72%);
+  mask-image: radial-gradient(ellipse, #000 24%, transparent 72%);
+  pointer-events: none;
+}
+.safeharm-prompt {
+  position: relative;
+  width: max-content;
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(15px, 4vw, 19px)/1.5 "IBM Plex Mono", monospace;
+}
+.safeharm-prompt > span { display: block; white-space: nowrap; }
+.safeharm-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px clamp(13px, 4vw, 25px);
+  border: 1px solid #131511;
+  background: var(--sun);
+  box-shadow: 5px 5px 0 var(--ink), 0 15px 30px rgba(0, 0, 0, .22);
+  color: #131511;
+  font: 700 clamp(13px, 3.65vw, 16px)/1.4 "IBM Plex Mono", monospace;
+  text-decoration: none;
+}
+.safeharm-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.safeharm-link:hover, .safeharm-link:focus-visible { background: #ffe478; }
+html:not(.site-ready) .safeharm-scene { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-ready #p-safeharm.on .safeharm-prompt > span { animation: safeharm-type 1.12s steps(13, end) 170ms both; }
+  .site-ready #p-safeharm.on .safeharm-prompt::after {
+    content: "";
+    position: absolute;
+    top: .22em;
+    bottom: .22em;
+    left: 0;
+    width: 2px;
+    background: currentColor;
+    animation: safeharm-caret 1.12s steps(13, end) 170ms both, safeharm-caret-off .22s ease-out 1.36s forwards;
+    pointer-events: none;
+  }
+  .site-ready #p-safeharm.on .safeharm-action { animation: safeharm-reveal .72s cubic-bezier(.22,.8,.25,1) .48s both; }
+  .site-ready #p-safeharm.on .safeharm-action:focus-within { animation: none; }
+  .site-ready #p-safeharm.on .safeharm-link { animation: safeharm-float 4s ease-in-out 1.2s infinite; }
+  .site-ready #p-safeharm.on .safeharm-link:is(:hover, :focus-visible) { animation-play-state: paused; }
+}
+@keyframes safeharm-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes safeharm-caret { to { transform: translateX(13ch); } }
+@keyframes safeharm-caret-off { to { opacity: 0; } }
+@keyframes safeharm-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes safeharm-float { 50% { transform: translateY(-9px); } }
 </style></head><body>
 <div id="bg" aria-hidden="true"><div class="bgl" id="bgd"></div><div class="bgl" id="bgn"></div><div id="bgw"></div></div>
 <canvas id="grid" aria-hidden="true"></canvas>
 <div id="gate"><canvas id="ldc" aria-hidden="true"></canvas><div id="lb"></div><div id="ls"></div><div id="lh">нажми в любом месте или на любую клавишу, чтобы включить звук</div></div>
 <button class="btn alt" id="mute" hidden>звук: вкл</button>
-<nav id="nav" aria-label="основная навигация"><button type="button" id="logo" data-s>neosten</button><button class="n on" data-p="home">главная</button><button class="n" data-p="rel">релизы</button><button class="n" data-p="art">артист</button><button class="n" data-p="con">контакты</button><button class="n gm" data-p="games">мини-игры</button><button id="theme" data-s aria-label="сменить тему">☾ ночь</button></nav>
+<nav id="nav" aria-label="основная навигация"><button type="button" id="logo" data-s>neosten</button><button class="n on" data-p="home">главная</button><button class="n" data-p="rel">релизы</button><button class="n" data-p="art">артист</button><button class="n" data-p="con">контакты</button><button type="button" class="n" data-p="safeharm" aria-controls="p-safeharm">safeharm</button><button id="theme" data-s aria-label="сменить тему">☾ ночь</button></nav>
 
 <main>
 <div class="pg on" id="p-home">
@@ -1527,6 +1611,16 @@ html.night #memory #in::placeholder { color: #81878b; }
 </section></div>
 
 <div class="pg" id="p-con"><section aria-labelledby="contactsTitle"><h2 class="big hd" id="contactsTitle">контакты</h2><div id="links"></div></section></div>
+<div class="pg" id="p-safeharm">
+  <section class="safeharm-stage" aria-label="промо альбома Safeharm">
+    <div class="safeharm-scene">
+      <p class="safeharm-prompt"><span>ой.. это что?</span></p>
+      <div class="safeharm-action">
+        <a class="safeharm-link" href="https://t.me/safeharm_bot" target="_blank" rel="noopener noreferrer" data-s>перейти в Telegram <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</div>
 <div class="pg" id="p-games">
 <section id="gmMenu" aria-labelledby="gamesTitle"><h2 class="big hd" id="gamesTitle">мини-игры</h2>
 <p class="lead">здесь будут выходить концептуальные мини игры, пока что можно поиграть в вордли</p>
@@ -3385,7 +3479,7 @@ try{A()}catch(e){}
 const wake=()=>{const go=()=>{if(waiting){waiting=false;ldT0=performance.now();document.getElementById('gate').classList.remove('wait')}if(loading)startupChime()};
  if(!sound||!ac){go();return}if(ac.state!=='running')ac.resume().then(go).catch(go);else go()};
 ['pointerup','click','keydown','touchend'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
-function runLoader(force){const g=$('#gate'),cv=$('#ldc'),x=cv.getContext('2d');g.style.cssText='';g.classList.remove('go');loading=true;chimed=false;waiting=!!force||(!!sound&&!(ac&&ac.state==='running'));g.classList.toggle('wait',waiting);if(!waiting)setTimeout(startupChime,60);
+function runLoader(force){const g=$('#gate'),cv=$('#ldc'),x=cv.getContext('2d');document.documentElement.classList.remove('site-ready');g.style.cssText='';g.classList.remove('go');loading=true;chimed=false;waiting=!!force||(!!sound&&!(ac&&ac.state==='running'));g.classList.toggle('wait',waiting);if(!waiting)setTimeout(startupChime,60);
  const W=cv.width=innerWidth,H=cv.height=innerHeight,fs=Math.max(13,Math.min(17,W/80)),cw=fs*.62,C=Math.ceil(W/cw),R=Math.ceil(H/fs),CH='01#@%*+=<>/\\|:;',
  mk=document.createElement('canvas');mk.width=C;mk.height=R;const m=mk.getContext('2d');m.font='900 100px Arial Black,Arial,sans-serif';const w1=m.measureText('neosten').width,P=Math.min(W*.84/(w1/100),H*.36);
  m.setTransform(P/100/cw,0,0,P/100/fs,(W-w1*P/100)/2/cw,(H/2+P*.36)/fs);m.fillText('neosten',0,0);
@@ -3398,7 +3492,7 @@ function runLoader(force){const g=$('#gate'),cv=$('#ldc'),x=cv.getContext('2d');
   x.fillStyle='#e1f0ed';for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(M[r*C+c]&&Math.random()<p*1.1&&Math.random()>d*1.2)x.fillText(rc(),c*cw,r*fs);
   const pd=waiting?0:p,n=Math.round(pd*20);$('#lb').textContent=waiting?'':'['+'█'.repeat(n)+'░'.repeat(20-n)+'] '+Math.round(pd*100)+'%';$('#ls').textContent=waiting?'нажми, чтобы войти':logs[Math.min(4,p*5|0)]+'…';$('#lh').style.opacity=waiting?.7:0;
   if(d>0){if(!ent){ent=true;enter()}g.style.opacity=1-d;g.style.filter='blur('+d*5+'px)'}
-  if(d<1)requestAnimationFrame(f);else{g.style.display='none';loading=false}})(ldT0)}
+  if(d<1)requestAnimationFrame(f);else{g.style.display='none';loading=false;document.documentElement.classList.add('site-ready')}})(ldT0)}
 runLoader(true);
 /* ---------- правка 5: крестик на плеере — стоп + плавное скрытие ---------- */
 $('#mpx').onclick=()=>{const m=$('#mp'),a=cur&&aud[cur];if(a)a.pause();m.classList.add('out');
