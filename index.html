@@ -61,6 +61,7 @@ footer{padding:30px 5vw 50px;font-size:12px}
 #pet.on{display:block}#pet pre{margin:0;font:inherit}#pet .btn{font-size:12px;padding:4px 10px;margin:8px 8px 0 0;box-shadow:3px 3px 0 var(--ink);border-width:3px}
 .pg{display:none}.pg.on{display:block}.pg:not(#p-home){padding-top:66px;min-height:100vh}
 #nav{position:fixed;top:0;left:0;right:0;z-index:55;display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--bg);border-bottom:5px solid var(--ink);overflow-x:auto}
+#nav .nav-pages{display:flex;flex:none;align-items:center;gap:inherit}
 #logo{font:900 18px "Unbounded",Impact,sans-serif;margin-right:10px;cursor:pointer;background:none;border:0;padding:0;color:inherit}
 #nav .n{font:700 14px "IBM Plex Mono",monospace;border:3px solid var(--ink);background:var(--card);padding:5px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
 #nav .n.on{background:var(--sun)}@media (hover:hover) and (pointer:fine){#nav .n:hover{background:var(--sky)}}
@@ -1151,7 +1152,7 @@ html.night #memory #in::placeholder { color: #81878b; }
   }
   #nav {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) repeat(6, max-content) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px clamp(0px, 1vw, 8px);
     padding: calc(4px + env(safe-area-inset-top)) max(9px, env(safe-area-inset-left), env(safe-area-inset-right)) 4px;
     overflow: visible;
@@ -1187,12 +1188,21 @@ html.night #memory #in::placeholder { color: #81878b; }
     pointer-events: none;
   }
   html.night #nav #theme::before { content: '☾'; }
+  #nav .nav-pages {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px 4px;
+    width: 100%;
+    max-width: 680px;
+    justify-self: center;
+  }
   #nav .n {
     display: grid;
     place-items: center;
     min-width: 0;
     min-height: 44px;
-    padding: 4px clamp(3px, 1.4vw, 9px);
+    padding: 4px 2px;
     margin: 0;
     text-align: center;
     font-size: clamp(10px, 3vw, 13px);
@@ -1200,12 +1210,6 @@ html.night #memory #in::placeholder { color: #81878b; }
     letter-spacing: .015em;
     white-space: nowrap;
   }
-  #nav [data-p="home"] { grid-area: 2 / 2; }
-  #nav [data-p="rel"] { grid-area: 2 / 3; }
-  #nav [data-p="art"] { grid-area: 2 / 4; }
-  #nav [data-p="con"] { grid-area: 2 / 5; }
-  #nav [data-p="games"] { grid-area: 2 / 6; }
-  #nav [data-p="safeharm"] { grid-area: 2 / 7; }
   .pg:not(#p-home) { padding-top: var(--mobile-header); min-height: 100svh; }
   #memory, #discTitle, .bio-toggle { scroll-margin-top: calc(var(--mobile-header) + 12px); }
   section, footer { padding-inline: max(var(--gx), env(safe-area-inset-left)) max(var(--gx), env(safe-area-inset-right)); }
@@ -1362,10 +1366,10 @@ html.night #memory #in::placeholder { color: #81878b; }
 }
 @media (max-width: 620px) {
   :root { --mobile-header: calc(147px + env(safe-area-inset-top)); }
-  #nav { grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, min(29%, 128px))) minmax(0, 1fr); }
-  #nav [data-p="con"] { grid-area: 3 / 2; }
-  #nav [data-p="games"] { grid-area: 3 / 3; }
-  #nav [data-p="safeharm"] { grid-area: 3 / 4; }
+  #nav .nav-pages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 400px;
+  }
 }
 @media (min-width: 620px) and (max-width: 900px) and (max-height: 530px) {
   #hero { padding-top: calc(var(--mobile-header) + 24px); }
@@ -1482,12 +1486,14 @@ html:not(.site-ready) .safeharm-scene { visibility: hidden; }
 <button class="btn alt" id="mute" hidden>звук: вкл</button>
 <nav id="nav" aria-label="основная навигация">
   <button type="button" id="logo" data-s>neosten</button>
-  <button type="button" class="n on" data-p="home">главная</button>
-  <button type="button" class="n" data-p="rel">релизы</button>
-  <button type="button" class="n" data-p="art">артист</button>
-  <button type="button" class="n" data-p="con">контакты</button>
-  <button type="button" class="n" data-p="games" aria-controls="p-games">мини-игры</button>
-  <button type="button" class="n" data-p="safeharm" aria-controls="p-safeharm">safeharm</button>
+  <div class="nav-pages">
+    <button type="button" class="n on" data-p="home">главная</button>
+    <button type="button" class="n" data-p="rel">релизы</button>
+    <button type="button" class="n" data-p="art">артист</button>
+    <button type="button" class="n" data-p="con">контакты</button>
+    <button type="button" class="n" data-p="safeharm" aria-controls="p-safeharm">safeharm</button>
+    <button type="button" class="n" data-p="games" aria-controls="p-games">мини-игры</button>
+  </div>
   <button type="button" id="theme" data-s aria-label="сменить тему">☾ ночь</button>
 </nav>
 
