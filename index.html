@@ -1402,29 +1402,11 @@ html.night #memory #in::placeholder { color: #81878b; }
   padding: clamp(22px, 4vw, 44px) 0 clamp(50px, 8vw, 84px);
   color: var(--ink);
 }
-.safeharm-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 12px 20px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--section-page-line);
+.safeharm-action {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 4px;
 }
-.safeharm-heading { grid-area: 1 / 1; }
-.safeharm-date {
-  margin: 0 0 7px;
-  color: var(--section-panel-muted);
-  font: 500 11px/1.5 "IBM Plex Mono", monospace;
-  letter-spacing: .12em;
-}
-.safeharm-title {
-  color: var(--ink);
-  text-shadow: 2px 3px 0 color-mix(in srgb, var(--sky) 29%, transparent);
-  font-size: clamp(28px, 6vw, 58px);
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-.safeharm-action { grid-area: 1 / 2; justify-self: end; padding: 4px 4px 4px 0; }
 .safeharm-link {
   display: inline-flex;
   align-items: center;
@@ -1473,96 +1455,46 @@ html.night #memory #in::placeholder { color: #81878b; }
   position: relative;
   z-index: 1;
   width: 100%;
-  margin-top: -13px;
+  margin-top: clamp(24px, 5vw, 39px);
 }
 .safeharm-gifts {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 7px clamp(2px, 1.2vw, 14px);
+  gap: 7px clamp(4px, 1.2vw, 13px);
   margin: 0 auto;
   padding: 0 4px;
   list-style: none;
 }
 .safeharm-gift {
-  --gift-accent: #ffd93b;
-  --gift-ribbon: #343178;
   display: grid;
-  place-items: end center;
+  place-items: center;
   min-width: 0;
   perspective: 420px;
 }
-.safeharm-gift:nth-child(3n + 2) { --gift-accent: #a4cdf2; --gift-ribbon: #753b57; }
-.safeharm-gift:nth-child(3n) { --gift-accent: #e7acc2; --gift-ribbon: #23425e; }
 .safeharm-present {
   display: grid;
-  justify-items: center;
-  align-items: end;
-  width: clamp(49px, 10vw, 76px);
-  height: clamp(60px, 10vw, 83px);
+  place-items: center;
+  width: clamp(56px, 11vw, 82px);
+  min-height: 56px;
+  aspect-ratio: 1;
   margin: 0;
-  padding: 13px 4px 9px 0;
+  padding: 3px;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
-.safeharm-box {
-  position: relative;
+.safeharm-gift-sprite {
   display: block;
-  width: 76%;
-  height: 74%;
-  border: 2px solid #1b2030;
-  background: linear-gradient(90deg, transparent 40%, var(--gift-ribbon) 40% 60%, transparent 60%), var(--gift-accent);
-  box-shadow: 1px 5px 13px rgba(0, 0, 0, .3);
-  transform: rotateX(7deg) rotateY(-12deg);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .35));
   transform-origin: center bottom;
 }
-.safeharm-box::after {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: 100%;
-  bottom: -2px;
-  width: 7px;
-  border: solid #1b2030;
-  border-width: 2px 2px 2px 0;
-  background: color-mix(in srgb, var(--gift-accent) 57%, #20263a);
-  transform: skewY(-32deg);
-  transform-origin: left bottom;
+.safeharm-present[aria-expanded="true"] .safeharm-gift-sprite {
+  transform: translateY(-4px) rotateZ(-5deg);
 }
-.safeharm-box-lid {
-  position: absolute;
-  z-index: 1;
-  top: -5px;
-  right: -5px;
-  left: -5px;
-  height: 12px;
-  border: 2px solid #1b2030;
-  background: linear-gradient(90deg, transparent 41%, var(--gift-ribbon) 41% 59%, transparent 59%), var(--gift-accent);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, .24);
-}
-.safeharm-box-lid::before, .safeharm-box-lid::after {
-  content: "";
-  position: absolute;
-  bottom: 100%;
-  width: 12px;
-  height: 9px;
-  border: 2px solid var(--gift-accent);
-  background: var(--gift-ribbon);
-  outline: 1px solid #1b2030;
-}
-.safeharm-box-lid::before { right: 50%; transform: skewX(27deg); }
-.safeharm-box-lid::after { left: 50%; transform: skewX(-27deg); }
-.safeharm-gift-number {
-  position: absolute;
-  z-index: 1;
-  left: 4px;
-  bottom: 2px;
-  color: #1b2030;
-  font: 700 9px/1 "IBM Plex Mono", monospace;
-}
-.safeharm-present[aria-expanded="true"] .safeharm-box { transform: translateY(-4px) rotateX(-4deg) rotateY(0); }
-.safeharm-present[aria-expanded="true"] .safeharm-box-lid { transform: translateY(-7px) rotate(-8deg); }
 .safeharm-reveal {
   position: absolute;
   z-index: 3;
@@ -1611,35 +1543,25 @@ html.night #memory #in::placeholder { color: #81878b; }
 }
 .safeharm-track-description { margin: 0; font-size: clamp(12px, 3.5vw, 14px); line-height: 1.6; }
 .safeharm-status {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 7px 18px;
-  margin-top: clamp(19px, 4vw, 34px);
-  padding-top: 12px;
+  width: min(100%, 560px);
+  margin: clamp(19px, 4vw, 34px) auto 0;
+  padding-top: 15px;
   border-top: 1px solid var(--section-page-line);
+  text-align: center;
 }
-.safeharm-status p { margin: 0; color: var(--section-panel-muted); font: 500 12px/1.55 "IBM Plex Mono", monospace; }
+.safeharm-status p { margin: 0; color: var(--section-panel-muted); font: 500 12px/1.65 "IBM Plex Mono", monospace; }
 .safeharm-status strong { color: var(--section-accent); font-weight: 700; }
-.safeharm-status .safeharm-progress { margin-left: .5em; }
 html:not(.site-ready) .safeharm-stage { visibility: hidden; }
-@media (max-width: 620px) {
-  .safeharm-header { grid-template-columns: 1fr; gap: 12px; padding-bottom: 13px; }
-  .safeharm-action { grid-area: 1 / 1; }
-  .safeharm-heading { grid-area: 2 / 1; }
-  .safeharm-status { justify-content: center; text-align: center; }
-}
 @media (prefers-reduced-motion: no-preference) {
-  .site-ready #p-safeharm.on .safeharm-header { animation: safeharm-reveal .72s ease-out both; }
-  .site-ready #p-safeharm.on .safeharm-header:focus-within { animation: none; }
+  .site-ready #p-safeharm.on .safeharm-action { animation: safeharm-reveal .72s ease-out both; }
+  .site-ready #p-safeharm.on .safeharm-action:focus-within { animation: none; }
   .site-ready #p-safeharm.on .safeharm-link { animation: safeharm-float 4s ease-in-out .75s infinite; }
   .site-ready #p-safeharm.on .safeharm-link:is(:hover, :focus-visible) { animation-play-state: paused; }
   .site-ready #p-safeharm.on .safeharm-tree { animation: safeharm-reveal 1.05s ease-out .12s both; }
   .site-ready #p-safeharm.on .safeharm-gift { animation: safeharm-gift-in .8s cubic-bezier(.18,.75,.22,1) var(--gift-delay, .3s) both; }
   .site-ready #p-safeharm.on .safeharm-gift:focus-within { animation: none; }
   .site-ready #p-safeharm.on .safeharm-status { animation: safeharm-reveal .8s ease-out .42s both; }
-  .safeharm-box, .safeharm-box-lid { transition: transform .42s cubic-bezier(.22,.75,.27,1); }
+  .safeharm-gift-sprite { transition: transform .42s cubic-bezier(.22,.75,.27,1); }
   .safeharm-reveal {
     transform: translateX(-50%) perspective(780px) translateY(17px) rotateX(12deg) scale(.96);
     transform-origin: center bottom;
@@ -1651,7 +1573,7 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .safeharm-present:hover:not([aria-expanded="true"]) .safeharm-box {
+  .safeharm-present:hover:not([aria-expanded="true"]) .safeharm-gift-sprite {
     transform: translateY(-6px) rotateX(-10deg) rotateY(13deg);
   }
 }
@@ -1819,15 +1741,9 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
 
 <div class="pg" id="p-con"><section aria-labelledby="contactsTitle"><h2 class="big hd" id="contactsTitle">контакты</h2><div id="links"></div></section></div>
 <div class="pg" id="p-safeharm">
-  <section class="safeharm-stage" aria-labelledby="safeharmTitle">
-    <div class="safeharm-header">
-      <div class="safeharm-action">
-        <a class="safeharm-link" href="https://t.me/safeharm_bot" target="_blank" rel="noopener noreferrer" data-s>Telegram бот <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="safeharm-heading">
-        <p class="safeharm-date">альбом · <time datetime="2026-12-18">18 декабря</time></p>
-        <h2 class="big safeharm-title" id="safeharmTitle">Safeharm</h2>
-      </div>
+  <section class="safeharm-stage" aria-label="safeharm">
+    <div class="safeharm-action">
+      <a class="safeharm-link" href="https://t.me/safeharm_bot" target="_blank" rel="noopener noreferrer" data-s>Telegram бот <span aria-hidden="true">↗</span></a>
     </div>
     <div class="safeharm-scene">
       <img class="safeharm-tree" src="img/safeharm-tree.webp" alt="" width="540" height="673" decoding="async">
@@ -1844,7 +1760,6 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
       </div>
     </div>
     <div class="safeharm-status">
-      <p>нажми на подарок <span class="safeharm-progress" id="safeharmProgress" aria-live="polite"></span></p>
       <p id="safeharmCountdown"></p>
     </div>
   </section>
@@ -4085,7 +4000,6 @@ window.addEventListener("keydown",function(e){
 (() => {
   const advent = document.getElementById('p-safeharm');
   const gifts = document.getElementById('safeharmGifts');
-  const progress = document.getElementById('safeharmProgress');
   const countdown = document.getElementById('safeharmCountdown');
   const reveal = document.getElementById('safeharmReveal');
   const closeButton = reveal.querySelector('.safeharm-reveal-close');
@@ -4186,8 +4100,12 @@ window.addEventListener("keydown",function(e){
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-controls', reveal.id);
     button.setAttribute('data-s', '');
-    button.innerHTML = '<span class="safeharm-box" aria-hidden="true"><span class="safeharm-box-lid"></span><span class="safeharm-gift-number"></span></span>';
-    button.querySelector('.safeharm-gift-number').textContent = String(index + 1).padStart(2, '0');
+    const sprite = document.createElement('img');
+    sprite.className = 'safeharm-gift-sprite';
+    sprite.src = 'img/safeharm-gift.webp';
+    sprite.alt = '';
+    sprite.draggable = false;
+    button.append(sprite);
     button.addEventListener('click', () => openGift(button, index));
     gift.append(button);
     return gift;
@@ -4203,7 +4121,6 @@ window.addEventListener("keydown",function(e){
       if (gifts.children.length > available) closeGift();
       while (gifts.children.length > available) gifts.lastElementChild.remove();
       for (let index = gifts.children.length; index < available; index++) gifts.append(makeGift(index));
-      progress.textContent = 'открыто ' + available + ' из ' + tracks.length;
       displayed = available;
     }
 
@@ -4215,7 +4132,7 @@ window.addEventListener("keydown",function(e){
     }
     const label = next ? 'до следующего подарка' : 'до выхода альбома';
     if (countdown.firstChild?.textContent !== label + ': ') {
-      countdown.replaceChildren(label + ': ', value, ' · мск');
+      countdown.replaceChildren(label + ': ', value);
     }
     const remaining = target - now;
     value.textContent = remainingTime(remaining);
