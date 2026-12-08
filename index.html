@@ -1753,7 +1753,15 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
 @keyframes safeharm-unlock { 0% { transform: scale(.92); } 45% { transform: translateY(-7px) scale(1.08); } 100% { transform: none; } }
 @keyframes safeharm-cat-step { 50% { translate: 0 -2px; } }
 /* SAFEHARM: dialogue and reaction game */
-.safeharm-wordmark { transform-origin: center center; }
+/* Constant wordmark geometry throughout the distortion cycle. */
+.safeharm-wordmark { filter:url(#safeharmWarp); transform:none; }
+@keyframes sh-sign-in { from {opacity:0} to {opacity:1} }
+@media (prefers-reduced-motion:no-preference) {
+  .site-ready #p-safeharm.on #safeharmSign:not([hidden]) { animation:sh-sign-in .65s ease-out both; }
+}
+.safeharm-cat { pointer-events:all; cursor:pointer; touch-action:manipulation; }
+.safeharm-cat:focus-visible { outline:2px dashed var(--ink); outline-offset:4px; }
+.safeharm-tree { cursor:pointer; }
 .safeharm-speech {
   position:absolute; z-index:4; left:var(--speech-x, 50%); top:var(--speech-y, 0px);
   transform:translate(-50%,-100%); width:max-content; max-width:min(220px, 85%);
@@ -1766,47 +1774,36 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
 .safeharm-speech.is-speaking { opacity:1; visibility:visible; transition-delay:0s; }
 .safeharm-speech-text { display:inline; }
 .safeharm-speech-text.is-typing::after { content:"▌"; opacity:.6; }
-.safeharm-minigame { margin-top:16px; }
-.sh-game-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px 24px; }
-.sh-game-head p { margin-top:8px; }
-.sh-game-tag { color:var(--section-panel-muted); font:500 10px/1.5 "IBM Plex Mono",monospace; letter-spacing:.12em; }
-.sh-game-content { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(18px,4vw,40px); align-items:center; margin-top:20px; }
-.sh-game-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
-.sh-game-stat { padding:9px 5px; min-width:0; border:1px solid var(--section-panel-line); background:var(--bg); text-align:center; }
-.sh-game-stat small { display:block; color:var(--section-panel-muted); font:500 10px/1.4 "IBM Plex Mono",monospace; }
-.sh-game-stat strong { display:block; font:700 clamp(22px,5vw,36px)/1.2 "IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; }
-.sh-game-progress { height:3px; background:var(--section-panel-line); margin-top:10px; }
-.sh-game-progress > i { display:block; height:100%; width:100%; transform-origin:left center; background:var(--section-panel-muted); }
-.sh-game-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
-.sh-game-controls .sh-game-start { min-height:44px; padding:9px 15px; background:var(--ink); color:var(--bg); border:1px solid var(--ink); font:700 12px/1.4 "IBM Plex Mono",monospace; cursor:pointer; }
-.sh-game-start:disabled { opacity:.5; cursor:default; }
-.sh-game-stop { min-height:44px; padding:9px 12px; border:1px solid var(--section-panel-line-active); background:transparent; color:var(--ink); font:600 12px/1.4 "IBM Plex Mono",monospace; cursor:pointer; }
-.sh-game-stop[hidden] { display:none; }
-.sh-game-status { min-height:3.5em; }
-.sh-game-arena { min-width:0; width:100%; max-width:400px; justify-self:center; }
-.sh-game-comment { height:39px; display:flex; align-items:center; justify-content:center; margin:0 0 4px; color:var(--ink); font:600 12px/1.35 "IBM Plex Mono",monospace; text-align:center; }
-.sh-game-comment > span { padding:4px 8px; border:1px solid var(--section-panel-line-active); background:var(--bg); opacity:0; }
-.sh-game-comment.is-speaking > span { opacity:1; }
-.sh-game-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-.sh-game-hole { position:relative; isolation:isolate; overflow:hidden; display:block; width:100%; aspect-ratio:1.16; min-height:54px; margin:0; padding:0; background:var(--bg); border:1px solid var(--section-panel-line); color:var(--ink); cursor:pointer; touch-action:manipulation; }
-.sh-game-hole:disabled { cursor:default; }
-.sh-game-hole:focus-visible,.sh-game-start:focus-visible,.sh-game-stop:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
-.sh-game-hole::before { content:""; position:absolute; inset:12% 10%; opacity:.19; background:radial-gradient(var(--section-panel-muted) 1px, transparent 1px) 0 0/8px 8px; z-index:-1; }
-.sh-game-hole::after { content:""; position:absolute; z-index:2; bottom:13%; left:15%; width:70%; height:21%; background:var(--ink); opacity:.72; clip-path:polygon(0 35%,12% 35%,12% 12%,88% 12%,88% 35%,100% 35%,100% 75%,88% 75%,88% 100%,12% 100%,12% 75%,0 75%); }
-.sh-game-sprite { position:absolute; z-index:3; left:50%; bottom:22%; width:58%; max-width:68px; height:auto; transform:translate(-50%,28%); opacity:0; pointer-events:none; clip-path:inset(0 0 100% 0); transition:opacity .10s, transform .14s, clip-path .14s; }
+/* A scene on the page, not a panel or a collection of cards. */
+.safeharm-minigame { margin:clamp(65px,10vw,110px) auto 0; padding:0; border:0; background:none; text-align:center; width:100%; }
+.safeharm-minigame h2 { margin:0; color:var(--ink); font:900 clamp(18px,4.5vw,26px)/1.2 "Unbounded",sans-serif; letter-spacing:-.035em; }
+.sh-game-arena { position:relative; isolation:isolate; width:min(100%,560px); height:clamp(270px,78vw,390px); margin:8px auto 0; }
+.sh-game-grid { position:absolute; inset:0; }
+.sh-game-hole { position:absolute; left:var(--hx); top:var(--hy); translate:-50% -50%; width:22%; aspect-ratio:1.18; min-width:44px; min-height:44px; margin:0; padding:0; border:0; background:none; color:var(--ink); cursor:pointer; touch-action:manipulation; appearance:none; overflow:visible; -webkit-tap-highlight-color:transparent; }
+.sh-game-hole:disabled { cursor:default; opacity:1; }
+.sh-game-hole:focus-visible,.sh-game-start:focus-visible { outline:2px dashed var(--ink); outline-offset:4px; }
+.sh-game-pit { position:absolute; left:0; bottom:4%; width:100%; height:auto; display:block; pointer-events:none; }
+.sh-game-pit .pit-edge { fill:var(--ink); opacity:.7; }
+.sh-game-pit .pit-middle { fill:#25282d; }
+.sh-game-pit .pit-depth { fill:#08090b; }
+.sh-game-pit .pit-rim { fill:#77797d; opacity:.65; }
+.sh-game-emerge { position:absolute; width:100%; height:100%; left:0; bottom:19%; overflow:hidden; pointer-events:none; }
+.sh-game-sprite { position:absolute; left:50%; bottom:0; width:65%; height:auto; transform:translate(-50%,105%); opacity:0; transition:transform .20s cubic-bezier(.2,.8,.25,1),opacity .14s; }
 .sh-game-sprite .safeharm-cat-body { fill:#101115; stroke:#a9a9ab; stroke-width:.65; stroke-linejoin:miter; }
 .sh-game-sprite .safeharm-cat-eyes { fill:#e5e2d8; }
-.sh-game-hole.is-active .sh-game-sprite { opacity:1; transform:translate(-50%,0); clip-path:inset(0); }
-.sh-game-hole.is-caught { border-color:var(--ink); }
-.sh-game-hole.is-caught .sh-game-sprite { animation:sh-game-catch .24s ease-out both; clip-path:inset(0); }
-.sh-game-hole.is-fake .sh-game-sprite { opacity:.38; transform:translate(-50%,8%); }
-.sh-game-hole.is-fake.is-active .sh-game-sprite { opacity:.45; }
-.sh-game-hole .sh-game-plus { position:absolute; z-index:5; top:5px; right:6px; opacity:0; color:var(--ink); font:700 13px/1 "IBM Plex Mono",monospace; pointer-events:none; }
-.sh-game-hole.is-caught .sh-game-plus { animation:sh-game-plus .45s ease-out both; }
-@keyframes sh-game-catch { 0% { opacity:1; transform:translate(-50%,0); } 35% { opacity:1; transform:translate(-50%,-18%); } 100% { opacity:0; transform:translate(-50%,30%); } }
-@keyframes sh-game-plus { 0% { opacity:1; transform:translateY(3px); } 65% { opacity:1; } 100% { opacity:0; transform:translateY(-5px); } }
-@media(max-width:620px) { .sh-game-content { grid-template-columns:minmax(0,1fr); gap:8px; } .sh-game-grid { gap:6px; } .sh-game-status { min-height:0; } }
-@media(prefers-reduced-motion:reduce) { .safeharm-speech,.sh-game-sprite { transition:none; } .sh-game-hole.is-caught .sh-game-sprite,.sh-game-hole.is-caught .sh-game-plus { animation:none; } .sh-game-hole.is-caught .sh-game-plus { opacity:1; } }
+.sh-game-hole.is-active .sh-game-sprite { opacity:1; transform:translate(-50%,0); }
+.sh-game-hole.is-fake .sh-game-sprite { opacity:.38; }
+.sh-game-hole.is-caught .sh-game-sprite { opacity:1; transform:translate(-50%,0); animation:sh-game-catch .38s ease-out both; }
+.sh-game-hole.is-peek .sh-game-sprite { opacity:1; transform:translate(-50%,56%); }
+@keyframes sh-game-catch { 0%,100% {transform:translate(-50%,0)} 30% {transform:translate(-50%,-21%)} 55% {transform:translate(-50%,-5%) rotate(-5deg)} 75% {transform:translate(-50%,-3%) rotate(5deg)} }
+.sh-game-comment { position:absolute; z-index:5; pointer-events:none; left:var(--gx-speech,50%); top:var(--gy-speech,20%); transform:translate(-50%,-100%); padding:5px 8px; max-width:min(175px,70%); width:max-content; border:1px solid var(--section-panel-line-active); background:var(--bg); color:var(--ink); font:600 clamp(10px,2.7vw,12px)/1.35 "IBM Plex Mono",monospace; overflow-wrap:anywhere; opacity:0; visibility:hidden; transition:opacity .13s; }
+.sh-game-comment.is-speaking { opacity:1; visibility:visible; }
+.sh-game-comment::after {content:""; position:absolute; bottom:-4px; left:var(--gt-speech,50%); width:6px; height:6px; background:var(--bg); border-right:1px solid var(--section-panel-line-active); border-bottom:1px solid var(--section-panel-line-active); transform:translateX(-50%) rotate(45deg);}
+.sh-game-comment.is-loud { animation:sh-game-yell .32s steps(2,end) 2; }
+@keyframes sh-game-yell { 25%,75% {translate:-2px 0} 50% {translate:2px 0} }
+.sh-game-start { display:block; margin:6px auto 0; min-width:126px; min-height:44px; padding:10px 20px; border:1px solid var(--ink); background:var(--ink); color:var(--bg); font:700 12px/1.4 "IBM Plex Mono",monospace; cursor:pointer; touch-action:manipulation; }
+.sh-game-start:hover { opacity:.83; }
+@media(prefers-reduced-motion:reduce) { .safeharm-speech,.sh-game-sprite,.sh-game-comment { transition:none; } .sh-game-hole.is-caught .sh-game-sprite,.sh-game-comment.is-loud { animation:none; } }
 
 </style></head><body>
 <div id="bg" aria-hidden="true"><div class="bgl" id="bgd"></div><div class="bgl" id="bgn"></div><div id="bgw"></div></div>
@@ -1970,7 +1967,8 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
         <svg class="safeharm-filter" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
           <defs><filter id="safeharmWarp" x="-25%" y="-55%" width="150%" height="210%" color-interpolation-filters="sRGB">
             <feTurbulence id="safeharmNoise" type="fractalNoise" baseFrequency=".014 .085" numOctaves="2" seed="9" result="noise"/>
-            <feDisplacementMap id="safeharmDisplace" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .5  0 1 0 0 0  0 0 0 0 .5  0 0 0 0 1" result="verticalNoise"/>
+            <feDisplacementMap id="safeharmDisplace" in="SourceGraphic" in2="verticalNoise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
           </filter></defs>
         </svg>
         <h1 class="safeharm-wordmark">SAFEHARM</h1>
@@ -1997,7 +1995,7 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
               <path id="safeharmPath" d="M90 55 H510 C565 55 570 86 570 125 S565 195 510 195 H90 C35 195 30 226 30 265 S35 335 90 335 H510"/>
             </svg>
             <ol class="safeharm-gifts" id="safeharmGifts" role="list" aria-label="девять подарков на дорожке"></ol>
-            <svg id="safeharmCat" class="safeharm-cat" viewBox="0 0 24 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges" hidden>
+            <svg id="safeharmCat" class="safeharm-cat" viewBox="0 0 24 20" role="button" tabindex="0" aria-label="поговорить с котом" focusable="true" shape-rendering="crispEdges" hidden>
               <path class="safeharm-cat-body" d="M3 17V13H1V8H3V12H6V9H8V4H10V6H14V3H16V5H18V10H20V13H21V17H19V19H16V17H10V19H7V17Z"/>
               <path class="safeharm-cat-eyes" d="M11 9h2v2h-2zm5 0h2v2h-2z"/>
             </svg>
@@ -2032,24 +2030,13 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
         <a class="safeharm-link" href="https://t.me/safeharm_bot" target="_blank" rel="noopener noreferrer" data-s>открыть бота <span aria-hidden="true">↗</span></a>
       </section>
     </div>
-    <section class="safeharm-panel safeharm-minigame" id="safeharmGame" aria-labelledby="shGameTitle">
-      <div class="sh-game-head"><div><h2 id="shGameTitle">поймай совесть</h2><p>кот опять сбежал. успей его поймать.</p></div><span class="sh-game-tag">SAFEHARM / MINI GAME 01</span></div>
-      <div class="sh-game-content">
-        <div class="sh-game-side">
-          <div class="sh-game-stats">
-            <div class="sh-game-stat"><small>очки</small><strong id="shGameScore">0</strong></div>
-            <div class="sh-game-stat"><small>секунды</small><strong id="shGameTime">30</strong></div>
-            <div class="sh-game-stat"><small>рекорд</small><strong id="shGameBest">0</strong></div>
-          </div>
-          <div class="sh-game-progress" aria-hidden="true"><i id="shGameProgress"></i></div>
-          <div class="sh-game-controls"><button type="button" class="sh-game-start" id="shGameStart">играть →</button><button type="button" class="sh-game-stop" id="shGameStop" hidden>стоп</button></div>
-          <p class="sh-game-status" id="shGameStatus" role="status">30 секунд. нажимай на настоящего кота, пока он не спрятался.</p>
-        </div>
-        <div class="sh-game-arena">
-          <div class="sh-game-comment" id="shGameComment" aria-hidden="true"><span></span></div>
-          <div class="sh-game-grid" id="shGameGrid" role="group" aria-label="игровые лунки"></div>
-        </div>
+    <section class="safeharm-minigame" id="safeharmGame" aria-labelledby="shGameTitle">
+      <h2 id="shGameTitle">поймай совесть</h2>
+      <div class="sh-game-arena" id="shGameArena">
+        <div class="sh-game-grid" id="shGameGrid" role="group" aria-label="девять игровых лунок"></div>
+        <div class="sh-game-comment" id="shGameComment" role="status" aria-live="polite"><span></span></div>
       </div>
+      <button type="button" class="sh-game-start" id="shGameStart" aria-pressed="false">играть</button>
     </section>
   </section>
 </div>
@@ -4330,7 +4317,6 @@ window.addEventListener("keydown",function(e){
   const releaseAction = document.getElementById('safeharmReleaseAction');
   const listen = document.getElementById('safeharmListen');
   const wordmark = sign.querySelector('.safeharm-wordmark');
-  const noise = document.getElementById('safeharmNoise');
   const displacement = document.getElementById('safeharmDisplace');
   const positions = [[90,55],[300,55],[510,55],[510,195],[300,195],[90,195],[90,335],[300,335],[510,335]];
   const tracks = [
@@ -4358,17 +4344,14 @@ window.addEventListener("keydown",function(e){
   let selectedGift;
   let textAnimation;
   let selectedLocked;
-  let distortionFrame = 0, distortionStart = 0, lastWarp = 0;
+  let distortionFrame = 0, distortionStart = null;
   let catFrame = 0, catDistance = 0;
   const giftButtons = [];
 
   function resetWarp() {
     cancelAnimationFrame(distortionFrame);
     distortionFrame = 0;
-    distortionStart = 0;
-    lastWarp = 0;
-    wordmark.style.removeProperty('filter');
-    wordmark.style.removeProperty('transform');
+    distortionStart = null;
     displacement.setAttribute('scale', '0');
   }
 
@@ -4376,24 +4359,16 @@ window.addEventListener("keydown",function(e){
     const active = advent.classList.contains('on') && document.documentElement.classList.contains('site-ready') && !document.hidden && !reducedMotion.matches && hero.dataset.phase === 'waiting';
     if (!active) { resetWarp(); return; }
     if (distortionFrame) return;
-    // Keep the same compositing layer even at zero displacement; never toggle
-    // filter/transform in the middle of a wave. All values ease continuously.
-    wordmark.style.filter = 'url(#safeharmWarp)';
-    wordmark.style.transform = 'skewX(0deg)';
-    noise.setAttribute('baseFrequency', '.014 .085');
+    // Constant filter geometry, no CSS transform, and no discontinuous thresholds.
+    // R is constant .5, so the displacement changes only the vertical glyph contours.
     const tick = time => {
-      if (!distortionStart) distortionStart = time;
-      const t = (time - distortionStart) / 1000;
-      if (time - lastWarp >= 30) {
-        lastWarp = time;
-        const elapsed = Math.max(0, t - 2.8);
-        const r = Math.min(1, elapsed / 7);
-        const ramp = r*r*(3-2*r);
-        const swell = .42 + .31 * Math.sin(elapsed * .64) + .22 * Math.sin(elapsed * 1.47);
-        const scale = Math.max(0, 19 * ramp * swell);
-        displacement.setAttribute('scale', scale.toFixed(3));
-        wordmark.style.transform = `skewX(${(Math.sin(elapsed * 1.8) * scale / 19 * 1.5).toFixed(3)}deg)`;
-      }
+      if (distortionStart === null) distortionStart = time;
+      const elapsed = Math.max(0, (time - distortionStart) / 1000 - 2.4);
+      const u = Math.min(1, elapsed / 5.5);
+      const ramp = u*u*(3-2*u);
+      const wave = .5 - .5*Math.cos(elapsed*.91);
+      const texture = .78 + .22*Math.sin(elapsed*1.31);
+      displacement.setAttribute('scale', (ramp * 24 * wave * texture).toFixed(4));
       distortionFrame = requestAnimationFrame(tick);
     };
     distortionFrame = requestAnimationFrame(tick);
@@ -4680,7 +4655,8 @@ window.addEventListener("keydown",function(e){
   let saved = storage.get(historyKey, {});
   let seen = Array.isArray(saved?.seen) ? [...new Set(saved.seen.filter(i=>Number.isInteger(i)&&i>=0&&i<phrases.length))] : [];
   let last = Number.isInteger(saved?.last) ? saved.last : -1;
-  let clickCount = 0, first = true, nextSpeech = 0, typingTimer = 0, hideTimer = 0, catAnim, bubbleAnim, speaking = false;
+  const directPhrases = [['мяу.'], ['ну привет.'], ['Я НЕ ПОДАРОК','jump'], ['ААААААААА','shake'], ['мяу.exe не отвечает','freeze']];
+  let lastDirect=-1, nextSpeech=0, typingTimer=0, hideTimer=0, catAnim,bubbleAnim,speaking=false;
   function takePhrase() {
     if (seen.length === phrases.length) seen = [];
     const options = phrases.map((_,i)=>i).filter(i=>!seen.includes(i));
@@ -4702,10 +4678,12 @@ window.addEventListener("keydown",function(e){
     clearTimeout(typingTimer); clearTimeout(hideTimer); catAnim?.cancel(); bubbleAnim?.cancel();
     speaking=false; bubble.classList.remove('is-speaking'); speech.classList.remove('is-typing');
   }
-  function speak() {
+  function speak(direct=false) {
     stopSpeech();
-    const [text, effect]=takePhrase();
-    first=false; clickCount=0; speaking=true; nextSpeech=performance.now()+random(7000,10000);
+    const choices=directPhrases.map((_,i)=>i).filter(i=>i!==lastDirect);
+    if(direct) lastDirect=choices[Math.floor(Math.random()*choices.length)];
+    const [text,effect]=direct ? directPhrases[lastDirect] : takePhrase();
+    speaking=true; nextSpeech=performance.now()+random(6500,9000);
     // Reserve the full text width before typing so the bubble stays anchored.
     speech.textContent=text; bubble.style.width='';
     bubble.style.width=bubble.getBoundingClientRect().width+'px';
@@ -4720,85 +4698,92 @@ window.addEventListener("keydown",function(e){
     function type() { speech.textContent=chars.slice(0,++i).join(''); if(i<chars.length) typingTimer=setTimeout(type,effect==='stall'&&i===chars.length-1?550:effect==='shake'?22:38); else finish(); }
     if(reduced.matches) { speech.textContent=text; finish(); } else type();
   }
+  function catClick(e) {
+    if(cat.hidden || !page.classList.contains('on')) return;
+    e.stopPropagation(); speak(true);
+  }
+  cat.addEventListener('click',catClick);
+  cat.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();catClick(e);}});
   page.addEventListener('click',e=>{
     if(!page.classList.contains('on') || game.contains(e.target) || cat.hidden || speaking || performance.now()<nextSpeech) return;
+    if(!e.target.closest('.safeharm-present,.safeharm-tree,.safeharm-reveal-close')) return;
     const c=cat.getBoundingClientRect(), nav=document.getElementById('nav');
-    if(c.bottom<Math.max(0,nav.getBoundingClientRect().bottom)+12 || c.top>innerHeight-10) return;
-    clickCount++;
-    if((first&&clickCount>=3)||Math.random()<.4) speak();
+    if(c.bottom<Math.max(0,nav?.getBoundingClientRect().bottom||0)+12 || c.top>innerHeight-10) return;
+    if(Math.random()<.42) speak();
   });
   new MutationObserver(placeBubble).observe(cat,{attributes:true,attributeFilter:['style']});
   window.addEventListener('resize',placeBubble);
-  // Whac-a-cat: 30 seconds, progressively shorter appearances, occasional decoys and remarks.
-  const grid=document.getElementById('shGameGrid'), start=document.getElementById('shGameStart'), stop=document.getElementById('shGameStop');
-  const scoreField=document.getElementById('shGameScore'), timeField=document.getElementById('shGameTime'), bestField=document.getElementById('shGameBest');
-  const progress=document.getElementById('shGameProgress'), status=document.getElementById('shGameStatus'), comment=document.getElementById('shGameComment');
-  const bestKey='safeharm.cat.game.best.v1';
-  let best=Number(storage.get(bestKey,0)); if(!Number.isFinite(best)||best<0)best=0; bestField.textContent=best;
-  const holes=[]; let running=false, score=0, ends=0, active=-1, fake=-1, previous=-1, spawnTimer=0, clockTimer=0, remarkTimer=0, nextRemark=0, lastRemark='', rounds=0;
-  const catchTimers=new Map();
-  function sound(f,d,f2) { try { if(typeof blip==='function') blip(f,d,'triangle',.035,f2); } catch {} }
-  for(let i=0;i<9;i++) {
-    const b=document.createElement('button'); b.type='button'; b.className='sh-game-hole'; b.disabled=true; b.setAttribute('aria-label',`лунка ${i+1}`);
-    const sprite=cat.cloneNode(true); sprite.removeAttribute('id'); sprite.removeAttribute('hidden'); sprite.removeAttribute('style'); sprite.setAttribute('class','sh-game-sprite');
-    const plus=document.createElement('span'); plus.className='sh-game-plus'; plus.textContent='+1'; plus.setAttribute('aria-hidden','true');
-    b.append(sprite,plus); b.addEventListener('click',()=>hit(i)); grid.append(b); holes.push(b);
+  // Nine free-standing pixel pits; endless, noncompetitive play until stopped.
+  const grid=document.getElementById('shGameGrid'), arena=document.getElementById('shGameArena'), start=document.getElementById('shGameStart');
+  const comment=document.getElementById('shGameComment');
+  const coordinates=[[23,24],[50,24],[77,24],[12.5,51],[50,51],[87.5,51],[23,78],[50,78],[77,78]];
+  const holes=[]; let running=false, started=0, active=-1, fake=-1, previous=-1, timer=0, rounds=0, remarkAnchor=-1, lastRemark='';
+  function sound(f,d,f2) { try { if(typeof blip==='function') blip(f,d,'triangle',.027,f2); } catch {} }
+  for(let i=0;i<coordinates.length;i++) {
+    const b=document.createElement('button'); b.type='button'; b.className='sh-game-hole'; b.disabled=true;
+    b.style.setProperty('--hx',coordinates[i][0]+'%'); b.style.setProperty('--hy',coordinates[i][1]+'%');
+    b.setAttribute('aria-label',`лунка ${i+1}`);
+    b.innerHTML='<svg class="sh-game-pit" viewBox="0 0 48 16" shape-rendering="crispEdges" aria-hidden="true"><path class="pit-edge" d="M12 0H36V2H42V4H46V6H48V10H46V12H42V14H36V16H12V14H6V12H2V10H0V6H2V4H6V2H12Z"/><path class="pit-middle" d="M12 2H36V4H42V6H46V10H42V12H36V14H12V12H6V10H2V6H6V4H12Z"/><path class="pit-depth" d="M12 4H36V6H42V8H44V10H38V12H10V10H4V8H6V6H12Z"/><path class="pit-rim" d="M12 14H36V16H12ZM6 12H12V14H6ZM36 12H42V14H36Z"/></svg><span class="sh-game-emerge" aria-hidden="true"></span>';
+    const sprite=cat.cloneNode(true); ['id','hidden','style','role','tabindex','aria-label','focusable'].forEach(a=>sprite.removeAttribute(a)); sprite.setAttribute('class','sh-game-sprite'); sprite.setAttribute('aria-hidden','true'); sprite.setAttribute('focusable','false');
+    b.lastElementChild.append(sprite); b.addEventListener('click',()=>hit(i)); grid.append(b); holes.push(b);
   }
-  function remark(text,force=false) {
-    if(!force&&performance.now()<nextRemark)return;
-    clearTimeout(remarkTimer); comment.firstElementChild.textContent=text; comment.classList.add('is-speaking'); nextRemark=performance.now()+random(1700,2800);
-    remarkTimer=setTimeout(()=>comment.classList.remove('is-speaking'),1200);
+  function positionRemark() {
+    if(remarkAnchor<0)return;
+    const r=arena.getBoundingClientRect(), h=holes[remarkAnchor].getBoundingClientRect(), sprite=holes[remarkAnchor].querySelector('.sh-game-sprite');
+    const center=h.left+h.width/2-r.left, half=comment.offsetWidth/2;
+    const x=Math.max(half+2,Math.min(r.width-half-2,center));
+    // Fixed fully emerged position, independent of the sprite's animation frame.
+    const y=h.bottom-r.top-h.height*.19-sprite.getBoundingClientRect().height-7;
+    comment.style.setProperty('--gx-speech',x+'px'); comment.style.setProperty('--gy-speech',y+'px');
+    comment.style.setProperty('--gt-speech',Math.max(7,Math.min(comment.offsetWidth-7,center-x+half))+'px');
   }
-  function say(list,force=false) { const pool=list.filter(x=>x!==lastRemark); const text=pool[Math.floor(Math.random()*pool.length)]||list[0]; if(force||performance.now()>=nextRemark){lastRemark=text;remark(text,force);} }
+  function hideRemark(){remarkAnchor=-1;comment.classList.remove('is-speaking','is-loud');}
+  function say(i,list) {
+    const pool=list.filter(x=>x!==lastRemark); const text=pool[Math.floor(Math.random()*pool.length)]||list[0];
+    lastRemark=text; remarkAnchor=i; comment.firstElementChild.textContent=text; comment.classList.remove('is-loud');
+    comment.classList.add('is-speaking'); positionRemark();
+    if(/[А-ЯЁ]{3}/.test(text)&&!reduced.matches){void comment.offsetWidth;comment.classList.add('is-loud');}
+  }
   function clearTargets() {
-    for(const i of [active,fake]) if(i>=0){holes[i].classList.remove('is-active','is-fake'); holes[i].setAttribute('aria-label',`лунка ${i+1}`);}
-    active=fake=-1;
+    for(let i=0;i<holes.length;i++){holes[i].classList.remove('is-active','is-fake','is-caught','is-peek');holes[i].setAttribute('aria-label',`лунка ${i+1}`);}
+    active=fake=-1;hideRemark();
   }
-  function clearCaught(i) { clearTimeout(catchTimers.get(i)); catchTimers.delete(i); holes[i].classList.remove('is-caught'); }
   function choose(exclude) { const pool=holes.map((_,i)=>i).filter(i=>!exclude.includes(i)); return pool[Math.floor(Math.random()*pool.length)]; }
+  function pace(){return Math.min(1,(performance.now()-started)/35000);}
+  function show(i,decoy=false){holes[i].classList.add('is-active');holes[i].classList.toggle('is-fake',decoy);holes[i].setAttribute('aria-label',`лунка ${i+1}, ${decoy?'копия кота':'кот'}`);}
+  function schedule(ms,fn){clearTimeout(timer);timer=setTimeout(()=>{if(running)fn();},ms);}
+  function retreat(){clearTargets();schedule(110-45*pace(),spawn);}
   function spawn() {
-    if(!running)return; if(performance.now()>=ends){finish();return;}
-    clearTargets(); const elapsed=30_000-(ends-performance.now()), p=Math.max(0,Math.min(1,elapsed/30_000));
-    active=choose([previous]); previous=active; clearCaught(active); holes[active].classList.add('is-active'); holes[active].setAttribute('aria-label',`лунка ${active+1}, кот`);
-    rounds++;
-    if(rounds>=4&&Math.random()<.19){fake=choose([active]); clearCaught(fake); holes[fake].classList.add('is-active','is-fake'); holes[fake].setAttribute('aria-label',`лунка ${fake+1}, призрак`); say(['ошибка копирования','это не я','мяу × 2']);}
-    else if(rounds===2||Math.random()<.23) say(['не успеешь','сбой маршрута','мяу!','кот.exe ускоряется','где выход?','Я В ДОМИКЕ']);
-    let duration=1050-650*p+random(-55,95);
-    if(rounds>5&&Math.random()<.10){duration=Math.max(290,duration*.65);say(['ТЕЛЕПОРТ','ой, не туда'],true);}
-    spawnTimer=setTimeout(()=>{clearTargets();spawnTimer=setTimeout(spawn,Math.max(75,180-90*p));},Math.max(290,duration));
+    clearTargets();const p=pace();rounds++;
+    active=choose([previous]);previous=active;
+    if(rounds>4&&Math.random()<.12){
+      const peek=active;holes[peek].classList.add('is-peek');say(peek,['ой, не туда','секундочку']);active=-1;
+      schedule(620,()=>{clearTargets();active=choose([peek]);previous=active;show(active);say(active,['ТЕЛЕПОРТ','я тут вообще-то']);schedule(920,retreat);});return;
+    }
+    show(active);let duration=1200-780*p+random(-65,95);
+    if(rounds>=4&&Math.random()<.22){fake=choose([active]);show(fake,true);say(active,['ошибка копирования','нас двое?','МЯУ × 2']);duration=Math.max(duration,1050);}
+    else if(rounds===1||rounds===3||Math.random()<.32){say(active,['попробуй поймать','не успеешь','кот.exe ускоряется','мяу!','Я В ДОМИКЕ','ты уверен?','я тут']);duration=Math.max(duration,930);}
+    schedule(Math.max(380,duration),retreat);
   }
   function hit(i) {
-    if(!running)return; if(performance.now()>=ends){finish();return;}
-    if(i===fake){holes[i].classList.remove('is-active','is-fake'); holes[i].setAttribute('aria-label',`лунка ${i+1}`); fake=-1; say(['НЕ Я','показалось','призрак мяу'],true);sound(150,.07,110);return;}
+    if(!running)return;
+    if(i===fake){holes[i].classList.remove('is-active','is-fake');holes[i].classList.add('is-caught');fake=-1;say(i,['НЕ Я','показалось','призрак мяу']);sound(150,.07,110);return;}
     if(i!==active)return;
-    clearTimeout(spawnTimer); clearTargets(); score++; scoreField.textContent=score;
-    if(score>best){best=score;bestField.textContent=best;storage.set(bestKey,best);}
-    const hole=holes[i]; clearCaught(i); hole.classList.add('is-caught'); catchTimers.set(i,setTimeout(()=>clearCaught(i),450));
-    sound(450,.09,700);
-    if(score===3||Math.random()<.35) say(['ААААА','НЕ ТУДА','ну всё','я запомнил','кот пойман?','ошибка 200','мяу!']);
-    spawnTimer=setTimeout(spawn,Math.max(100,230-110*(1-(ends-performance.now())/30000)));
+    clearTargets();holes[i].classList.add('is-caught');sound(450,.09,700);
+    if(rounds<4||Math.random()<.48){say(i,['ААААА','ну всё','я запомнил','НЕ ТУДА','мяу!','ошибка 200','ладно, поймал']);schedule(780,retreat);}
+    else schedule(320,retreat);
   }
-  function tick() {
-    if(!running)return; const remaining=Math.max(0,ends-performance.now());
-    timeField.textContent=Math.ceil(remaining/1000); progress.style.transform=`scaleX(${remaining/30000})`;
-    if(!remaining){finish();return;} clockTimer=setTimeout(tick,80);
-  }
-  function finish(cancelled=false) {
-    if(!running)return; running=false; clearTimeout(spawnTimer); clearTimeout(clockTimer); clearTimeout(remarkTimer); clearTargets();
-    holes.forEach((b,i)=>{clearCaught(i);b.disabled=true;}); comment.classList.remove('is-speaking');
-    start.disabled=false;start.textContent='играть снова →';stop.hidden=true;
-    if(!cancelled){timeField.textContent='0';progress.style.transform='scaleX(0)';status.textContent=`раунд окончен · очки: ${score}. ${score>=best&&score>0?'рекорд: '+best+'.':'ещё попытка?'}`;remark('совесть ушла.',true);}
-    else status.textContent=`раунд остановлен · очки: ${score}.`;
+  function finish() {
+    if(!running)return;running=false;clearTimeout(timer);clearTargets();holes.forEach(b=>b.disabled=true);
+    start.textContent='играть';start.setAttribute('aria-pressed','false');
   }
   function begin() {
-    if(running)return; clearTimeout(remarkTimer); stopSpeech(); running=true; score=0; rounds=0; previous=-1; nextRemark=0; lastRemark='';
-    scoreField.textContent='0'; timeField.textContent='30'; progress.style.transform='scaleX(1)'; start.disabled=true; stop.hidden=false;
-    status.textContent='лови кота. бледные копии — обманки.'; holes.forEach(b=>b.disabled=false);
-    ends=performance.now()+30_000; remark('попробуй поймать.',true); tick(); spawnTimer=setTimeout(spawn,260);
-    if(innerWidth<=620)grid.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+    if(running){finish();return;}stopSpeech();running=true;started=performance.now();previous=-1;rounds=0;lastRemark='';
+    start.textContent='остановить';start.setAttribute('aria-pressed','true');holes.forEach(b=>b.disabled=false);spawn();
   }
-  start.addEventListener('click',begin); stop.addEventListener('click',()=>finish(true));
-  function onVisibility(){if(!page.classList.contains('on')||document.hidden){stopSpeech();finish(true);}}
+  start.addEventListener('click',begin);
+  window.addEventListener('resize',positionRemark);
+  function onVisibility(){if(!page.classList.contains('on')||document.hidden){stopSpeech();finish();}}
   new MutationObserver(onVisibility).observe(page,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',onVisibility);
 })();
