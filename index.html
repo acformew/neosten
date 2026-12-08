@@ -1431,7 +1431,7 @@ html.night #memory #in::placeholder { color: #81878b; }
 .safeharm-stage {
   width: min(1040px, calc(100% - 2 * clamp(16px, 5vw, 56px)));
   margin-inline: auto;
-  padding: clamp(22px, 4vw, 44px) 0 clamp(50px, 8vw, 84px);
+  padding: clamp(12px, 2.5vw, 28px) 0 clamp(50px, 8vw, 84px);
   color: var(--ink);
 }
 .safeharm-hero {
@@ -1439,9 +1439,8 @@ html.night #memory #in::placeholder { color: #81878b; }
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: clamp(245px, 43vw, 390px);
-  padding: clamp(30px, 7vw, 72px) 12px;
-  border-block: 1px solid var(--section-page-line);
+  min-height: clamp(120px, 18vw, 205px);
+  padding: clamp(14px, 3vw, 30px) 4px;
   text-align: center;
 }
 .safeharm-hero::before {
@@ -1458,27 +1457,15 @@ html.night #memory #in::placeholder { color: #81878b; }
 }
 .safeharm-hero-state[hidden] { display: none; }
 .safeharm-wordmark {
-  display: flex;
-  justify-content: center;
-  gap: .19em;
+  display: block;
   margin: 0;
-  font: 900 clamp(29px, 9.1vw, 104px)/1 "Unbounded", sans-serif;
-  letter-spacing: -.035em;
+  font: 900 clamp(26px, 9.5vw, 100px)/1.08 "Unbounded", sans-serif;
+  letter-spacing: -.045em;
+  white-space: nowrap;
 }
-.safeharm-wordmark > span { display: inline-flex; }
-.safeharm-letter { position: relative; }
-.safeharm-letter::after {
-  content: attr(data-glyph);
-  position: absolute;
-  inset: 0;
-  color: var(--section-accent);
-  opacity: 0;
-  font-family: "IBM Plex Mono", monospace;
-  letter-spacing: 0;
-  pointer-events: none;
-}
+.safeharm-filter { position: absolute; width: 0; height: 0; pointer-events: none; }
 .safeharm-friday {
-  margin: clamp(16px, 4vw, 25px) 0 0;
+  margin: clamp(10px, 2vw, 16px) 0 0;
   color: var(--section-accent);
   font: 700 12px/1.5 "IBM Plex Mono", monospace;
   letter-spacing: .22em;
@@ -1504,7 +1491,7 @@ html.night #memory #in::placeholder { color: #81878b; }
 }
 .safeharm-clock-unit small { color: var(--section-panel-muted); font: 500 11px/1.4 "IBM Plex Mono", monospace; }
 .safeharm-chapter {
-  padding: clamp(42px, 7vw, 76px) 0 0;
+  padding: clamp(16px, 3vw, 30px) 0 0;
   text-align: center;
 }
 .safeharm-chapter h2, .safeharm-panel h2 {
@@ -1569,13 +1556,14 @@ html.night #memory #in::placeholder { color: #81878b; }
   isolation: isolate;
   display: grid;
   justify-items: center;
-  padding-top: clamp(24px, 4vw, 46px);
+  padding-top: clamp(16px, 3vw, 28px);
 }
 .safeharm-scene::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 3% 0 -7%;
+  inset: 0 0 auto;
+  height: clamp(260px, 45vw, 390px);
   background:
     radial-gradient(color-mix(in srgb, var(--ink) 28%, transparent) 1px, transparent 1.6px) center / 20px 20px,
     radial-gradient(ellipse at 50% 56%, color-mix(in srgb, var(--sky) 34%, transparent), transparent 68%);
@@ -1587,64 +1575,99 @@ html.night #memory #in::placeholder { color: #81878b; }
   display: block;
   width: clamp(185px, 34vw, 284px);
   height: auto;
+  image-rendering: pixelated;
   filter: drop-shadow(0 13px 15px rgba(0, 0, 0, .28));
 }
 .safeharm-floor {
+  --gift-size: clamp(58px, 13vw, 86px);
   position: relative;
   z-index: 1;
-  width: 100%;
-  margin-top: clamp(24px, 5vw, 39px);
+  width: min(100%, 660px);
+  margin-top: clamp(30px, 5vw, 46px);
 }
-.safeharm-gifts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 7px clamp(4px, 1.2vw, 13px);
-  margin: 0 auto;
-  padding: 0 4px;
-  list-style: none;
+.safeharm-route {
+  position: relative;
+  height: clamp(350px, 65vw, 430px);
+  isolation: isolate;
 }
+.safeharm-route-line {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--section-panel-muted);
+  opacity: .52;
+}
+.safeharm-route-line path {
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.safeharm-gifts { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
 .safeharm-gift {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  perspective: 420px;
+  position: absolute;
+  left: var(--gift-x); top: var(--gift-y);
+  translate: -50% -50%;
+  display: grid; place-items: center;
+  z-index: 1;
 }
 .safeharm-present {
-  display: grid;
-  place-items: center;
-  width: clamp(56px, 11vw, 82px);
-  min-height: 56px;
-  aspect-ratio: 1;
-  margin: 0;
-  padding: 3px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
+  position: relative;
+  display: grid; place-items: center;
+  width: var(--gift-size); height: var(--gift-size);
+  margin: 0; padding: 4px; border: 0;
+  background: transparent; cursor: pointer;
+  perspective: 420px;
 }
 .safeharm-gift-sprite {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .35));
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 3px rgba(0,0,0,.22));
   transform-origin: center bottom;
 }
-.safeharm-present[aria-expanded="true"] .safeharm-gift-sprite {
-  transform: translateY(-4px) rotateZ(-5deg);
+.safeharm-present.is-locked .safeharm-gift-sprite { opacity: .48; filter: grayscale(1) brightness(.72); }
+.safeharm-lock {
+  position: absolute; right: 0; bottom: 0;
+  display: grid; place-items: center;
+  width: 25px; height: 25px; border: 1px solid var(--section-panel-line-active);
+  background: var(--bg); color: var(--ink); border-radius: 3px;
+  pointer-events: none;
 }
+.safeharm-lock[hidden] { display: none; }
+.safeharm-lock svg { width: 15px; height: 15px; }
+.safeharm-gift-number {
+  position: absolute; top: calc(100% + 3px); left: 50%; translate: -50% 0;
+  font: 500 10px/1.3 "IBM Plex Mono", monospace;
+  color: var(--section-panel-muted); white-space: nowrap; pointer-events: none;
+}
+.safeharm-present[aria-expanded="true"] .safeharm-gift-sprite { transform: translateY(-4px) rotate(-4deg); }
+.safeharm-cat {
+  position: absolute; z-index: 2; pointer-events: none;
+  left: var(--cat-x, 15%); top: var(--cat-y, 14.10256%);
+  width: clamp(29px, 6vw, 39px); height: auto;
+  transform: translate(-50%, calc(-100% - var(--gift-size) / 2 + 5px));
+  overflow: visible;
+}
+.safeharm-cat[hidden] { display: none; }
+.safeharm-cat .safeharm-cat-body { fill: #101115; stroke: #a9a9ab; stroke-width: .65; stroke-linejoin: miter; }
+.safeharm-cat .safeharm-cat-eyes { fill: #e5e2d8; }
+.safeharm-release-action { margin: 20px auto 0; text-align: center; }
+.safeharm-release-action[hidden] { display: none; }
+.safeharm-release-action button { cursor: pointer; }
 .safeharm-reveal {
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: calc(100% + 5px);
+  top: var(--reveal-top, 0px);
   width: min(100%, 450px);
   margin: 0;
   padding: clamp(14px, 4vw, 24px);
   border: 1px solid var(--section-panel-line-active);
   background: var(--bg);
   color: var(--ink);
-  box-shadow: 5px 6px 0 color-mix(in srgb, var(--sky) 36%, transparent), 0 16px 38px rgba(0, 0, 0, .28);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+  text-align: left;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1692,12 +1715,6 @@ html.night #memory #in::placeholder { color: #81878b; }
 html:not(.site-ready) .safeharm-stage { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .site-ready #p-safeharm.on .safeharm-hero-state:not([hidden]) { animation: safeharm-reveal .78s ease-out both; }
-  .site-ready #p-safeharm.on .safeharm-hero[data-phase="waiting"] .safeharm-letter {
-    animation: safeharm-letter-shift 12s ease-in-out var(--glyph-delay) infinite;
-  }
-  .site-ready #p-safeharm.on .safeharm-hero[data-phase="waiting"] .safeharm-letter::after {
-    animation: safeharm-glyph 12s ease-in-out var(--glyph-delay) infinite;
-  }
   .site-ready #p-safeharm.on .safeharm-panel { animation: safeharm-reveal .8s ease-out .24s both; }
   .site-ready #p-safeharm.on .safeharm-panel:focus-within { animation: none; }
   .site-ready #p-safeharm.on .safeharm-link { animation: safeharm-float 4s ease-in-out .75s infinite; }
@@ -1706,19 +1723,21 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
   .site-ready #p-safeharm.on .safeharm-gift { animation: safeharm-gift-in .8s cubic-bezier(.18,.75,.22,1) var(--gift-delay, .3s) both; }
   .site-ready #p-safeharm.on .safeharm-gift:focus-within { animation: none; }
   .site-ready #p-safeharm.on .safeharm-status { animation: safeharm-reveal .8s ease-out .42s both; }
-  .safeharm-gift-sprite { transition: transform .42s cubic-bezier(.22,.75,.27,1); }
+  .safeharm-gift-sprite { transition: transform .42s cubic-bezier(.22,.75,.27,1), opacity .45s ease, filter .45s ease; }
+  .safeharm-present.is-unlocking .safeharm-gift-sprite { animation: safeharm-unlock .75s cubic-bezier(.2,.8,.25,1); }
+  .safeharm-cat.is-walking { animation: safeharm-cat-step .25s steps(2,end) infinite; }
   .safeharm-reveal {
-    transform: translateX(-50%) perspective(780px) translateY(17px) rotateX(12deg) scale(.96);
+    transform: translateX(-50%) translateY(7px) scale(.98);
     transform-origin: center bottom;
     transition: opacity .42s ease, transform .62s cubic-bezier(.2,.8,.24,1), visibility 0s .62s;
   }
   .safeharm-reveal.is-open {
-    transform: translateX(-50%) perspective(780px) translateY(-8px) rotateX(0) scale(1);
+    transform: translateX(-50%);
     transition-delay: 0s;
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .safeharm-present:hover:not([aria-expanded="true"]) .safeharm-gift-sprite {
+  .safeharm-present:hover:not(.is-locked):not([aria-expanded="true"]) .safeharm-gift-sprite {
     transform: translateY(-6px) rotateX(-10deg) rotateY(13deg);
   }
 }
@@ -1731,14 +1750,8 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
   to { opacity: 1; transform: perspective(620px) translateY(0) rotateX(0) scale(1); }
 }
 @keyframes safeharm-float { 50% { transform: translateY(-5px); } }
-@keyframes safeharm-letter-shift {
-  0%, 7%, 100% { color: var(--ink); transform: translateY(0); }
-  2%, 5% { color: transparent; transform: translateY(-3px); }
-}
-@keyframes safeharm-glyph {
-  0%, 7%, 100% { opacity: 0; }
-  2%, 5% { opacity: 1; }
-}
+@keyframes safeharm-unlock { 0% { transform: scale(.92); } 45% { transform: translateY(-7px) scale(1.08); } 100% { transform: none; } }
+@keyframes safeharm-cat-step { 50% { translate: 0 -2px; } }
 </style></head><body>
 <div id="bg" aria-hidden="true"><div class="bgl" id="bgd"></div><div class="bgl" id="bgn"></div><div id="bgw"></div></div>
 <canvas id="grid" aria-hidden="true"></canvas>
@@ -1898,10 +1911,13 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
   <section class="safeharm-stage" aria-label="safeharm">
     <div class="safeharm-hero" id="safeharmHero" data-phase="waiting">
       <div class="safeharm-hero-state" id="safeharmSign">
-        <h1 class="safeharm-wordmark" aria-label="Safe Harm">
-          <span aria-hidden="true"><span class="safeharm-letter" data-glyph="§" style="--glyph-delay:.6s">S</span><span class="safeharm-letter" data-glyph="△" style="--glyph-delay:2s">A</span><span class="safeharm-letter" data-glyph="+" style="--glyph-delay:3.4s">F</span><span class="safeharm-letter" data-glyph="≡" style="--glyph-delay:4.8s">E</span></span>
-          <span aria-hidden="true"><span class="safeharm-letter" data-glyph="#" style="--glyph-delay:6.2s">H</span><span class="safeharm-letter" data-glyph="∆" style="--glyph-delay:7.6s">A</span><span class="safeharm-letter" data-glyph="?" style="--glyph-delay:9s">R</span><span class="safeharm-letter" data-glyph="×" style="--glyph-delay:10.4s">M</span></span>
-        </h1>
+        <svg class="safeharm-filter" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="safeharmWarp" x="-25%" y="-55%" width="150%" height="210%" color-interpolation-filters="sRGB">
+            <feTurbulence id="safeharmNoise" type="fractalNoise" baseFrequency=".014 .085" numOctaves="2" seed="9" result="noise"/>
+            <feDisplacementMap id="safeharmDisplace" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+          </filter></defs>
+        </svg>
+        <h1 class="safeharm-wordmark">SAFEHARM</h1>
         <p class="safeharm-friday" id="safeharmSignCopy">в пятницу</p>
       </div>
       <div class="safeharm-hero-state" id="safeharmClockState" hidden>
@@ -1920,7 +1936,16 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
       <div class="safeharm-scene">
         <img class="safeharm-tree" src="img/safeharm-tree.webp" alt="" width="540" height="673" decoding="async">
         <div class="safeharm-floor">
-          <ol class="safeharm-gifts" id="safeharmGifts" role="list" aria-label="подарки под ёлкой"></ol>
+          <div class="safeharm-route" id="safeharmRoute">
+            <svg class="safeharm-route-line" viewBox="0 0 600 390" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path id="safeharmPath" d="M90 55 H510 C565 55 570 86 570 125 S565 195 510 195 H90 C35 195 30 226 30 265 S35 335 90 335 H510"/>
+            </svg>
+            <ol class="safeharm-gifts" id="safeharmGifts" role="list" aria-label="девять подарков на дорожке"></ol>
+            <svg id="safeharmCat" class="safeharm-cat" viewBox="0 0 24 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges" hidden>
+              <path class="safeharm-cat-body" d="M3 17V13H1V8H3V12H6V9H8V4H10V6H14V3H16V5H18V10H20V13H21V17H19V19H16V17H10V19H7V17Z"/>
+              <path class="safeharm-cat-eyes" d="M11 9h2v2h-2zm5 0h2v2h-2z"/>
+            </svg>
+          </div>
           <article class="safeharm-reveal" id="safeharmReveal" tabindex="-1" aria-labelledby="safeharmTrackTitle" aria-describedby="safeharmTrackDescription" aria-hidden="true" inert>
             <button type="button" class="safeharm-reveal-close" aria-label="закрыть описание">×</button>
             <div class="safeharm-reveal-copy">
@@ -1933,6 +1958,9 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
       </div>
       <div class="safeharm-status">
         <p id="safeharmCountdown"></p>
+      </div>
+      <div class="safeharm-release-action" id="safeharmReleaseAction" hidden>
+        <button type="button" class="safeharm-link" id="safeharmListen" data-s>слушать альбом <span aria-hidden="true">↗</span></button>
       </div>
     </section>
     <div class="safeharm-panels">
@@ -4220,6 +4248,15 @@ window.addEventListener("keydown",function(e){
   const descriptionField = document.getElementById('safeharmTrackDescription');
   const metaField = reveal.querySelector('.safeharm-track-meta');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const route = document.getElementById('safeharmRoute');
+  const path = document.getElementById('safeharmPath');
+  const cat = document.getElementById('safeharmCat');
+  const releaseAction = document.getElementById('safeharmReleaseAction');
+  const listen = document.getElementById('safeharmListen');
+  const wordmark = sign.querySelector('.safeharm-wordmark');
+  const noise = document.getElementById('safeharmNoise');
+  const displacement = document.getElementById('safeharmDisplace');
+  const positions = [[90,55],[300,55],[510,55],[510,195],[300,195],[90,195],[90,335],[300,335],[510,335]];
   const tracks = [
     ['#SAFEHARM', 'Мягкое вступление постепенно набирает энергию. Через историю невзаимной любви песня показывает, как легко привязанность превращается в зависимость.'],
     ['НАМ ПОМОЖЕТ ЛИШЬ ВЕРА', 'Тревожная мелодия сопровождает героя, который принимает воображаемую близость за реальность. После отказа он всё ещё надеется, что его чувства взаимны.'],
@@ -4244,6 +4281,107 @@ window.addEventListener("keydown",function(e){
   let timer;
   let selectedGift;
   let textAnimation;
+  let selectedLocked;
+  let distortionFrame = 0, distortionStart = 0, lastWarp = 0;
+  let catFrame = 0, catDistance = 0;
+  const giftButtons = [];
+
+  function resetWarp() {
+    cancelAnimationFrame(distortionFrame);
+    distortionFrame = 0;
+    distortionStart = 0;
+    lastWarp = 0;
+    wordmark.style.removeProperty('filter');
+    wordmark.style.removeProperty('transform');
+    displacement.setAttribute('scale', '0');
+  }
+
+  function syncWarp() {
+    const active = advent.classList.contains('on') && document.documentElement.classList.contains('site-ready') && !document.hidden && !reducedMotion.matches && hero.dataset.phase === 'waiting';
+    if (!active) { resetWarp(); return; }
+    if (distortionFrame) return;
+    const tick = time => {
+      if (!distortionStart) distortionStart = time;
+      const t = (time - distortionStart) / 1000;
+      if (time - lastWarp >= 65) {
+        lastWarp = time;
+        const elapsed = Math.max(0, t - 2.8);
+        const ramp = Math.min(1, elapsed / 7);
+        const swell = .42 + .31 * Math.sin(elapsed * .64) + .22 * Math.sin(elapsed * 1.47);
+        const scale = Math.max(0, 19 * ramp * swell);
+        if (scale > .25) {
+          wordmark.style.filter = 'url(#safeharmWarp)';
+          wordmark.style.transform = `skewX(${(Math.sin(elapsed * 1.8) * ramp * 1.5).toFixed(2)}deg)`;
+          displacement.setAttribute('scale', scale.toFixed(2));
+          noise.setAttribute('baseFrequency', `${(.013 + .003 * Math.sin(elapsed * .53)).toFixed(4)} ${(.07 + .018 * Math.sin(elapsed * .82)).toFixed(4)}`);
+        } else {
+          wordmark.style.removeProperty('filter');
+          wordmark.style.removeProperty('transform');
+        }
+      }
+      distortionFrame = requestAnimationFrame(tick);
+    };
+    distortionFrame = requestAnimationFrame(tick);
+  }
+
+  function stopCat() {
+    cancelAnimationFrame(catFrame);
+    catFrame = 0;
+    cat.classList.remove('is-walking');
+  }
+
+  function placeCat(distance) {
+    catDistance = distance;
+    const point = path.getPointAtLength(distance);
+    cat.style.setProperty('--cat-x', point.x / 6 + '%');
+    cat.style.setProperty('--cat-y', point.y / 3.9 + '%');
+  }
+
+  // Locate the exact gift anchors along the single SVG route (including the bends).
+  let anchorDistances;
+  function moveCat(index, animate) {
+    if (!anchorDistances) {
+      const length = path.getTotalLength();
+      anchorDistances = positions.map(([x,y]) => {
+        let best = 0, error = Infinity;
+        for (let i = 0; i <= 900; i++) {
+          const d = length * i / 900, p = path.getPointAtLength(d);
+          const e = (p.x-x)**2 + (p.y-y)**2;
+          if (e < error) { best = d; error = e; }
+        }
+        return best;
+      });
+    }
+    const target = anchorDistances[Math.max(0, index)];
+    stopCat();
+    cat.removeAttribute('hidden');
+    if (!animate || reducedMotion.matches || Math.abs(target-catDistance) < 2) { placeCat(target); return; }
+    const from = catDistance, start = performance.now();
+    cat.classList.add('is-walking');
+    const tick = time => {
+      const progress = Math.min(1, (time-start) / 1050);
+      placeCat(from+(target-from)*(progress*progress*(3-2*progress)));
+      if (progress < 1) catFrame = requestAnimationFrame(tick);
+      else stopCat();
+    };
+    catFrame = requestAnimationFrame(tick);
+  }
+
+  function albumEntry() {
+    return typeof R === 'undefined' ? undefined : R.find(item => !item.hide && !item.pendingMetadata && String(item.title).replace(/[\s#]/g,'').toUpperCase() === 'SAFEHARM' && /^(альбом|album|lp)$/i.test(String(item.type).trim()) && typeof releaseLinks === 'function' && releaseLinks(item).length);
+  }
+
+  function syncReleaseAction(now) {
+    releaseAction.hidden = now < albumRelease;
+    if (!releaseAction.hidden) listen.firstChild.textContent = albumEntry() ? 'слушать альбом ' : 'альбом в разделе релизов ';
+  }
+
+  listen.addEventListener('click', () => {
+    const album = albumEntry();
+    if (album && typeof openMenu === 'function') openMenu(album, listen);
+    else if (typeof go === 'function') go('rel');
+    else location.hash = 'rel';
+  });
 
   function units(n, forms) {
     return n + ' ' + forms[plural.select(n)];
@@ -4269,6 +4407,8 @@ window.addEventListener("keydown",function(e){
       clockState.hidden = phase !== 'countdown';
       signCopy.textContent = phase === 'released' ? 'альбом вышел' : 'в пятницу';
     }
+    syncWarp();
+    syncReleaseAction(now);
 
     if (phase === 'waiting') return clockReveal - now;
     if (phase !== 'countdown') return Infinity;
@@ -4285,103 +4425,156 @@ window.addEventListener("keydown",function(e){
 
   function closeGift(restoreFocus = false) {
     if (!selectedGift) return;
-    selectedGift.setAttribute('aria-expanded', 'false');
-    if (restoreFocus) selectedGift.focus({preventScroll: true});
+    const previous = selectedGift;
+    previous.setAttribute('aria-expanded', 'false');
     selectedGift = undefined;
+    selectedLocked = undefined;
     reveal.classList.remove('is-open');
     reveal.inert = true;
     reveal.setAttribute('aria-hidden', 'true');
     textAnimation?.cancel();
+    if (restoreFocus) {
+      previous.focus({preventScroll: true});
+      if (previous.getBoundingClientRect().top < document.getElementById('nav').getBoundingClientRect().bottom || previous.getBoundingClientRect().bottom > innerHeight) previous.scrollIntoView({block:'center', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+    }
   }
 
-  function openGift(button, index) {
-    if (selectedGift === button) {
-      closeGift(true);
-      return;
-    }
+  function lockedCountdown(ms) {
+    const seconds = Math.max(0, Math.ceil(ms / 1000));
+    const d = Math.floor(seconds/86400), h = Math.floor(seconds/3600)%24, m = Math.floor(seconds/60)%60, sec = seconds%60;
+    return [d ? units(d,{one:'день',few:'дня',many:'дней'}) : '', `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`].filter(Boolean).join(' · ');
+  }
 
-    selectedGift?.setAttribute('aria-expanded', 'false');
+  function positionReveal() {
+    if (!selectedGift) return;
+    const i = Number(selectedGift.dataset.giftIndex);
+    const center = positions[i][1] / 390 * route.clientHeight;
+    const half = selectedGift.offsetHeight / 2;
+    const height = reveal.offsetHeight;
+    const top = i < 6 ? center + half + 23 : center - half - height - 12;
+    reveal.style.setProperty('--reveal-top', Math.max(0, Math.min(top, route.clientHeight - height)) + 'px');
+  }
+
+  function renderSelected(now) {
+    if (!selectedGift) return;
+    const index = Number(selectedGift.dataset.giftIndex);
+    const locked = now < dates[index];
+    if (selectedLocked !== locked) {
+      const when = index === 0 ? 'сингл · уже вышел' : localDate.format(dates[index]);
+      metaField.textContent = String(index+1).padStart(2,'0')+' / '+when+(locked ? ' · 00:00 мск' : '');
+      titleField.textContent = locked ? 'подарок закрыт' : tracks[index][0];
+      descriptionField.textContent = locked ? '' : tracks[index][1];
+      selectedLocked = locked;
+      textAnimation?.cancel();
+      if (!reducedMotion.matches && revealCopy.animate) textAnimation = revealCopy.animate([{opacity:0, transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
+    }
+    if (locked) descriptionField.textContent = 'до открытия: ' + lockedCountdown(dates[index]-now);
+    positionReveal();
+  }
+
+  function openGift(button) {
+    if (selectedGift === button) { closeGift(true); updateAdvent(); return; }
+    selectedGift?.setAttribute('aria-expanded','false');
     selectedGift = button;
-    button.setAttribute('aria-expanded', 'true');
-    const [title, description] = tracks[index];
-    const when = index === 0 ? 'сингл · уже вышел' : localDate.format(dates[index]);
-    metaField.textContent = String(index + 1).padStart(2, '0') + ' / ' + when;
-    titleField.textContent = title;
-    descriptionField.textContent = description;
+    selectedLocked = undefined;
+    button.setAttribute('aria-expanded','true');
     reveal.inert = false;
     reveal.removeAttribute('aria-hidden');
     reveal.classList.add('is-open');
-    textAnimation?.cancel();
-    if (!reducedMotion.matches && revealCopy.animate) {
-      textAnimation = revealCopy.animate(
-        [{opacity: 0, transform: 'translateY(5px)'}, {opacity: 1, transform: 'none'}],
-        {duration: 380, delay: 75, easing: 'ease-out', fill: 'backwards'}
-      );
-    }
-    reveal.focus({preventScroll: true});
-    if (reveal.getBoundingClientRect().top < document.getElementById('nav').getBoundingClientRect().bottom + 30) {
-      reveal.scrollIntoView({block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-    }
+    updateAdvent();
+    reveal.focus({preventScroll:true});
+    const bounds = reveal.getBoundingClientRect();
+    if (bounds.top < document.getElementById('nav').getBoundingClientRect().bottom+10 || bounds.bottom > innerHeight-15) reveal.scrollIntoView({block:'center',behavior:reducedMotion.matches ? 'instant' : 'smooth'});
   }
 
   function makeGift(index) {
     const gift = document.createElement('li');
     gift.className = 'safeharm-gift';
-    gift.style.setProperty('--gift-delay', 290 + Math.min(index, 7) * 60 + 'ms');
+    const [x,y] = positions[index];
+    gift.style.setProperty('--gift-x',x/6+'%');
+    gift.style.setProperty('--gift-y',y/3.9+'%');
+    gift.style.setProperty('--gift-delay',120+index*45+'ms');
     const button = document.createElement('button');
-    button.className = 'safeharm-present';
+    button.className = 'safeharm-present is-locked';
     button.type = 'button';
-    button.setAttribute('aria-label', 'открыть подарок ' + (index + 1));
-    button.setAttribute('aria-expanded', 'false');
+    button.dataset.giftIndex = index;
+    button.setAttribute('aria-expanded','false');
     button.setAttribute('aria-controls', reveal.id);
-    button.setAttribute('data-s', '');
+    button.setAttribute('data-s','');
     const sprite = document.createElement('img');
     sprite.className = 'safeharm-gift-sprite';
     sprite.src = 'img/safeharm-gift.webp';
     sprite.alt = '';
     sprite.draggable = false;
-    button.append(sprite);
-    button.addEventListener('click', () => openGift(button, index));
+    const lock = document.createElement('span');
+    lock.className = 'safeharm-lock';
+    lock.setAttribute('aria-hidden','true');
+    lock.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2M8 10v2"/></svg>';
+    const number = document.createElement('span');
+    number.className = 'safeharm-gift-number';
+    number.setAttribute('aria-hidden','true');
+    number.textContent = String(index+1).padStart(2,'0');
+    button.append(sprite,lock,number);
+    button.addEventListener('click',()=>openGift(button));
     gift.append(button);
+    giftButtons.push(button);
     return gift;
   }
 
   function updateAdvent() {
     clearTimeout(timer);
-    if (!advent.classList.contains('on')) { closeGift(); return; }
-    if (document.hidden) return;
+    if (!advent.classList.contains('on')) { closeGift(); resetWarp(); stopCat(); displayed = -1; return; }
+    if (document.hidden) { resetWarp(); stopCat(); displayed = -1; return; }
     const now = Date.now();
     const heroDelay = updateHero(now);
-    const available = dates.filter(date => date <= now).length;
+    const available = dates.filter(date=>date<=now).length;
     if (displayed !== available) {
-      if (gifts.children.length > available) closeGift();
-      while (gifts.children.length > available) gifts.lastElementChild.remove();
-      for (let index = gifts.children.length; index < available; index++) gifts.append(makeGift(index));
+      giftButtons.forEach((button,index)=>{
+        const locked = index >= available;
+        const unlock = displayed >= 0 && index >= displayed && !locked;
+        button.classList.toggle('is-locked',locked);
+        button.querySelector('.safeharm-lock').hidden = !locked;
+        button.setAttribute('aria-label', locked ? `подарок ${index+1}, закрыт до ${localDate.format(dates[index])}, показать таймер` : `подарок ${index+1}: ${tracks[index][0]}`);
+        if (unlock) {
+          button.classList.add('is-unlocking');
+          setTimeout(()=>button.classList.remove('is-unlocking'),800);
+        }
+      });
+      moveCat(available-1,displayed>=0);
       displayed = available;
     }
-
+    renderSelected(now);
     const next = dates[available];
+    let giftDelay = Infinity;
     if (!next) {
-      if (countdown.textContent !== 'все подарки открыты') countdown.textContent = 'все подарки открыты';
-      if (Number.isFinite(heroDelay)) timer = setTimeout(updateAdvent, heroDelay);
-      return;
+      const text = now >= albumRelease ? 'альбом вышел · все подарки открыты' : 'все подарки открыты';
+      if (countdown.textContent !== text) countdown.textContent = text;
+    } else {
+      if (countdown.firstChild?.textContent !== 'до следующего подарка: ') countdown.replaceChildren('до следующего подарка: ',value);
+      const remaining = next-now;
+      const text = remainingTime(remaining);
+      if (value.textContent !== text) value.textContent = text;
+      giftDelay = remaining < 60_000 ? remaining : remaining % 60_000 + 1;
     }
-    if (countdown.firstChild?.textContent !== 'до следующего подарка: ') {
-      countdown.replaceChildren('до следующего подарка: ', value);
-    }
-    const remaining = next - now;
-    const text = remainingTime(remaining);
-    if (value.textContent !== text) value.textContent = text;
-    // Перерисовываем у границы минуты и точно в момент открытия даже в уже открытой вкладке.
-    const giftDelay = remaining < 60_000 ? remaining : remaining % 60_000 + 1;
-    timer = setTimeout(updateAdvent, Math.min(giftDelay, heroDelay));
+    const selectedDelay = selectedLocked ? Math.min(1000, dates[Number(selectedGift.dataset.giftIndex)]-now) : Infinity;
+    const delay = Math.min(giftDelay,heroDelay,selectedDelay);
+    if (Number.isFinite(delay)) timer = setTimeout(updateAdvent,Math.max(1,delay));
   }
 
-  closeButton.addEventListener('click', () => closeGift(true));
+  tracks.forEach((_,index)=>gifts.append(makeGift(index)));
+  if (typeof ResizeObserver === 'function') new ResizeObserver(positionReveal).observe(route);
+  else window.addEventListener('resize',positionReveal);
+  new MutationObserver(syncWarp).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  reducedMotion.addEventListener('change',()=>{ syncWarp(); if (displayed>=0) moveCat(displayed-1,false); });
+  advent.addEventListener('pointerdown',event=>{
+    if (selectedGift && !event.target.closest('.safeharm-present,.safeharm-reveal')) { closeGift(); updateAdvent(); }
+  });
+  closeButton.addEventListener('click', () => { closeGift(true); updateAdvent(); });
   advent.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !selectedGift) return;
     event.preventDefault();
     closeGift(true);
+    updateAdvent();
   });
   new MutationObserver(updateAdvent).observe(advent, {attributes: true, attributeFilter: ['class']});
   document.addEventListener('visibilitychange', updateAdvent);
