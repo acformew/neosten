@@ -11,6 +11,38 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Mono","Courier New",monospace;overflow-x:hidden}
 #grid{position:fixed;inset:0;z-index:0;pointer-events:none}
+#ambientSnow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  contain: paint;
+  pointer-events: none;
+  --snow-color: #607989;
+}
+html.night #ambientSnow { --snow-color: #eaf5ff; }
+#ambientSnow i {
+  position: absolute;
+  top: -5px;
+  left: var(--snow-x);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: var(--snow-color);
+  opacity: var(--snow-opacity);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-ready #ambientSnow i {
+    animation: ambient-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  }
+  .site-ready #ambientSnow.is-paused i { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { #ambientSnow { display: none; } }
+@media (max-width: 768px) { #ambientSnow i:nth-child(n + 8) { display: none; } }
+@keyframes ambient-snow-fall {
+  48% { transform: translate3d(var(--snow-drift), 48vh, 0); }
+  to { transform: translate3d(0, calc(100vh + 10px), 0); }
+}
 main,header,footer{position:relative;z-index:1}
 .big{font-weight:900;font-family:"Unbounded","Arial Black",Impact,sans-serif;text-transform:lowercase;letter-spacing:-.045em;line-height:.9;margin:0}
 a,button{color:inherit}
@@ -1589,6 +1621,7 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
 </style></head><body>
 <div id="bg" aria-hidden="true"><div class="bgl" id="bgd"></div><div class="bgl" id="bgn"></div><div id="bgw"></div></div>
 <canvas id="grid" aria-hidden="true"></canvas>
+<div id="ambientSnow" aria-hidden="true"></div>
 <div id="gate"><canvas id="ldc" aria-hidden="true"></canvas><div id="lb"></div><div id="ls"></div><div id="lh">нажми в любом месте или на любую клавишу, чтобы включить звук</div></div>
 <button class="btn alt" id="mute" hidden>звук: вкл</button>
 <nav id="nav" aria-label="основная навигация">
@@ -2400,6 +2433,28 @@ document.addEventListener('click',e=>{const c=e.target.closest('.gcover');if(!c)
 const kk=[38,38,40,40,37,39,37,39,66,65];let ki=0;
 addEventListener('keydown',e=>{ki=e.keyCode===kk[ki]?ki+1:(e.keyCode===kk[0]?1:0);if(ki===kk.length){ki=0;say('рыбный дождь!',3000);for(let i=0;i<30;i++)setTimeout(()=>{const f=document.createElement('div');f.className='rain';f.textContent='><((°>';f.style.left=Math.random()*95+'vw';document.body.append(f);blip(400+i*40,.15,'triangle',.05);setTimeout(()=>f.remove(),2700)},i*90)}});
 document.addEventListener('visibilitychange',()=>document.title=document.hidden?'вернись...':'neosten');
+(() => {
+  const snow = $('#ambientSnow');
+  const flakes = document.createDocumentFragment();
+  const flakeCount = 17;
+  for (let index = 0; index < flakeCount; index++) {
+    const flake = document.createElement('i');
+    const duration = 19 + Math.random() * 15;
+    // Первые семь снежинок распределены по ширине экрана для мобильной версии.
+    const lane = index * 5 % flakeCount;
+    flake.style.setProperty('--snow-x', (2 + (lane + Math.random()) / flakeCount * 96) + '%');
+    flake.style.setProperty('--snow-size', (1.2 + Math.random() * 1.6) + 'px');
+    flake.style.setProperty('--snow-opacity', .32 + Math.random() * .38);
+    flake.style.setProperty('--snow-drift', (Math.random() * 34 - 17) + 'px');
+    flake.style.setProperty('--snow-duration', duration + 's');
+    flake.style.setProperty('--snow-delay', -duration * Math.random() + 's');
+    flakes.append(flake);
+  }
+  snow.append(flakes);
+  const syncSnow = () => snow.classList.toggle('is-paused', document.hidden);
+  document.addEventListener('visibilitychange', syncSnow);
+  syncSnow();
+})();
 console.log('%cneosten','font:900 36px sans-serif','\nесли ты открыл консоль — ты из тех, кто заглядывает за кулисы. привет.');
 /* ---------- releases: data-driven + player ---------- */
 const R=(window.RELEASES||[]).map(release=>({...window.ReleaseIdentity.normalizeReleaseEdition(release)})),AR=window.ARTIST||{},aud={};let cur=null,shownUp=null,vol=.8,adRel=null;
