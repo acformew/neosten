@@ -1641,7 +1641,7 @@ html.night #memory #in::placeholder { color: #81878b; }
   font: 500 10px/1.3 "IBM Plex Mono", monospace;
   color: var(--section-panel-muted); white-space: nowrap; pointer-events: none;
 }
-.safeharm-present[aria-expanded="true"] .safeharm-gift-sprite { transform: translateY(-4px) rotate(-4deg); }
+/* Selection motion is a one-shot animation on the newly clicked gift, never on deselection. */
 .safeharm-cat {
   position: absolute; z-index: 2; pointer-events: none;
   left: var(--cat-x, 15%); top: var(--cat-y, 14.10256%);
@@ -1721,9 +1721,8 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
   .site-ready #p-safeharm.on .safeharm-link:is(:hover, :focus-visible) { animation-play-state: paused; }
   .site-ready #p-safeharm.on .safeharm-tree { animation: safeharm-reveal 1.05s ease-out .12s both; }
   .site-ready #p-safeharm.on .safeharm-gift { animation: safeharm-gift-in .8s cubic-bezier(.18,.75,.22,1) var(--gift-delay, .3s) both; }
-  .site-ready #p-safeharm.on .safeharm-gift:focus-within { animation: none; }
   .site-ready #p-safeharm.on .safeharm-status { animation: safeharm-reveal .8s ease-out .42s both; }
-  .safeharm-gift-sprite { transition: transform .42s cubic-bezier(.22,.75,.27,1), opacity .45s ease, filter .45s ease; }
+  .safeharm-gift-sprite { transition: opacity .45s ease, filter .45s ease; }
   .safeharm-present.is-unlocking .safeharm-gift-sprite { animation: safeharm-unlock .75s cubic-bezier(.2,.8,.25,1); }
   .safeharm-cat.is-walking { animation: safeharm-cat-step .25s steps(2,end) infinite; }
   .safeharm-reveal {
@@ -1739,6 +1738,7 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .safeharm-present:hover:not(.is-locked):not([aria-expanded="true"]) .safeharm-gift-sprite {
     transform: translateY(-6px) rotateX(-10deg) rotateY(13deg);
+    transition: transform .22s ease-out, opacity .45s ease, filter .45s ease;
   }
 }
 @keyframes safeharm-reveal {
@@ -1777,9 +1777,10 @@ html:not(.site-ready) .safeharm-stage { visibility: hidden; }
 /* A scene on the page, not a panel or a collection of cards. */
 .safeharm-minigame { margin:clamp(65px,10vw,110px) auto 0; padding:0; border:0; background:none; text-align:center; width:100%; }
 .safeharm-minigame h2 { margin:0; color:var(--ink); font:900 clamp(18px,4.5vw,26px)/1.2 "Unbounded",sans-serif; letter-spacing:-.035em; }
-.sh-game-arena { position:relative; isolation:isolate; width:min(100%,560px); height:clamp(270px,78vw,390px); margin:8px auto 0; }
+.sh-game-arena { position:relative; isolation:isolate; width:min(100%,650px); height:clamp(335px,91vw,490px); margin:14px auto 0; }
 .sh-game-grid { position:absolute; inset:0; }
-.sh-game-hole { position:absolute; left:var(--hx); top:var(--hy); translate:-50% -50%; width:22%; aspect-ratio:1.18; min-width:44px; min-height:44px; margin:0; padding:0; border:0; background:none; color:var(--ink); cursor:pointer; touch-action:manipulation; appearance:none; overflow:visible; -webkit-tap-highlight-color:transparent; }
+@media (max-width:520px) { .sh-game-arena { width:calc(100% + 16px); margin-inline:-8px; } }
+.sh-game-hole { position:absolute; left:var(--hx); top:var(--hy); translate:-50% -50%; width:24.5%; aspect-ratio:1.18; min-width:44px; min-height:44px; margin:0; padding:0; border:0; background:none; color:var(--ink); cursor:pointer; touch-action:manipulation; appearance:none; overflow:visible; -webkit-tap-highlight-color:transparent; }
 .sh-game-hole:disabled { cursor:default; opacity:1; }
 .sh-game-hole:focus-visible,.sh-game-start:focus-visible { outline:2px dashed var(--ink); outline-offset:4px; }
 .sh-game-pit { position:absolute; left:0; bottom:4%; width:100%; height:auto; display:block; pointer-events:none; }
@@ -4343,6 +4344,7 @@ window.addEventListener("keydown",function(e){
   let timer;
   let selectedGift;
   let textAnimation;
+  let giftClickAnimation;
   let selectedLocked;
   let distortionFrame = 0, distortionStart = null;
   let catFrame = 0, catDistance = 0;
@@ -4368,7 +4370,7 @@ window.addEventListener("keydown",function(e){
       const ramp = u*u*(3-2*u);
       const wave = .5 - .5*Math.cos(elapsed*.91);
       const texture = .78 + .22*Math.sin(elapsed*1.31);
-      displacement.setAttribute('scale', (ramp * 24 * wave * texture).toFixed(4));
+      displacement.setAttribute('scale', (ramp * 43 * wave * texture).toFixed(4));
       distortionFrame = requestAnimationFrame(tick);
     };
     distortionFrame = requestAnimationFrame(tick);
@@ -4476,6 +4478,8 @@ window.addEventListener("keydown",function(e){
   function closeGift(restoreFocus = false) {
     if (!selectedGift) return;
     const previous = selectedGift;
+    giftClickAnimation?.cancel();
+    giftClickAnimation = undefined;
     previous.setAttribute('aria-expanded', 'false');
     selectedGift = undefined;
     selectedLocked = undefined;
@@ -4524,10 +4528,21 @@ window.addEventListener("keydown",function(e){
 
   function openGift(button) {
     if (selectedGift === button) { closeGift(true); updateAdvent(); return; }
+    giftClickAnimation?.cancel();
+    giftClickAnimation = undefined;
     selectedGift?.setAttribute('aria-expanded','false');
     selectedGift = button;
     selectedLocked = undefined;
     button.setAttribute('aria-expanded','true');
+    const sprite = button.querySelector('.safeharm-gift-sprite');
+    if (!reducedMotion.matches && sprite.animate) {
+      giftClickAnimation = sprite.animate([
+        {transform:'none'},
+        {transform:'translateY(-7px) rotate(-5deg)',offset:.4},
+        {transform:'translateY(-3px) rotate(2deg)',offset:.68},
+        {transform:'none'}
+      ],{duration:420,easing:'ease-out'});
+    }
     reveal.inert = false;
     reveal.removeAttribute('aria-hidden');
     reveal.classList.add('is-open');
@@ -4713,11 +4728,11 @@ window.addEventListener("keydown",function(e){
   });
   new MutationObserver(placeBubble).observe(cat,{attributes:true,attributeFilter:['style']});
   window.addEventListener('resize',placeBubble);
-  // Nine free-standing pixel pits; endless, noncompetitive play until stopped.
+  // Nine free-standing pixel pits; the third consecutive missed real cat ends the round.
   const grid=document.getElementById('shGameGrid'), arena=document.getElementById('shGameArena'), start=document.getElementById('shGameStart');
   const comment=document.getElementById('shGameComment');
-  const coordinates=[[23,24],[50,24],[77,24],[12.5,51],[50,51],[87.5,51],[23,78],[50,78],[77,78]];
-  const holes=[]; let running=false, started=0, active=-1, fake=-1, previous=-1, timer=0, rounds=0, remarkAnchor=-1, lastRemark='';
+  const coordinates=[[21,20],[50,20],[79,20],[13,50],[50,50],[87,50],[21,80],[50,80],[79,80]];
+  const holes=[]; let running=false, started=0, active=-1, fake=-1, previous=-1, timer=0, rounds=0, misses=0, remarkAnchor=-1, lastRemark='';
   function sound(f,d,f2) { try { if(typeof blip==='function') blip(f,d,'triangle',.027,f2); } catch {} }
   for(let i=0;i<coordinates.length;i++) {
     const b=document.createElement('button'); b.type='button'; b.className='sh-game-hole'; b.disabled=true;
@@ -4753,32 +4768,46 @@ window.addEventListener("keydown",function(e){
   function show(i,decoy=false){holes[i].classList.add('is-active');holes[i].classList.toggle('is-fake',decoy);holes[i].setAttribute('aria-label',`лунка ${i+1}, ${decoy?'копия кота':'кот'}`);}
   function schedule(ms,fn){clearTimeout(timer);timer=setTimeout(()=>{if(running)fn();},ms);}
   function retreat(){clearTargets();schedule(110-45*pace(),spawn);}
+  function expireTarget() {
+    if (active < 0) { retreat(); return; }
+    const missed = active;
+    misses++;
+    if (misses >= 3) { finish(missed); return; }
+    retreat();
+  }
   function spawn() {
     clearTargets();const p=pace();rounds++;
     active=choose([previous]);previous=active;
     if(rounds>4&&Math.random()<.12){
       const peek=active;holes[peek].classList.add('is-peek');say(peek,['ой, не туда','секундочку']);active=-1;
-      schedule(620,()=>{clearTargets();active=choose([peek]);previous=active;show(active);say(active,['ТЕЛЕПОРТ','я тут вообще-то']);schedule(920,retreat);});return;
+      schedule(620,()=>{clearTargets();active=choose([peek]);previous=active;show(active);say(active,['ТЕЛЕПОРТ','я тут вообще-то']);schedule(920,expireTarget);});return;
     }
     show(active);let duration=1200-780*p+random(-65,95);
     if(rounds>=4&&Math.random()<.22){fake=choose([active]);show(fake,true);say(active,['ошибка копирования','нас двое?','МЯУ × 2']);duration=Math.max(duration,1050);}
     else if(rounds===1||rounds===3||Math.random()<.32){say(active,['попробуй поймать','не успеешь','кот.exe ускоряется','мяу!','Я В ДОМИКЕ','ты уверен?','я тут']);duration=Math.max(duration,930);}
-    schedule(Math.max(380,duration),retreat);
+    schedule(Math.max(380,duration),expireTarget);
   }
   function hit(i) {
     if(!running)return;
     if(i===fake){holes[i].classList.remove('is-active','is-fake');holes[i].classList.add('is-caught');fake=-1;say(i,['НЕ Я','показалось','призрак мяу']);sound(150,.07,110);return;}
     if(i!==active)return;
+    misses=0;
     clearTargets();holes[i].classList.add('is-caught');sound(450,.09,700);
     if(rounds<4||Math.random()<.48){say(i,['ААААА','ну всё','я запомнил','НЕ ТУДА','мяу!','ошибка 200','ладно, поймал']);schedule(780,retreat);}
     else schedule(320,retreat);
   }
-  function finish() {
-    if(!running)return;running=false;clearTimeout(timer);clearTargets();holes.forEach(b=>b.disabled=true);
-    start.textContent='играть';start.setAttribute('aria-pressed','false');
+  function finish(lostAt=-1) {
+    if(!running && lostAt<0){clearTargets();return;}
+    running=false;clearTimeout(timer);clearTargets();holes.forEach(b=>b.disabled=true);
+    start.textContent=lostAt>=0?'играть снова':'играть';start.setAttribute('aria-pressed','false');
+    if(lostAt>=0){
+      holes[lostAt].classList.add('is-active');
+      say(lostAt,['ВСЁ. Я ПОБЕДИЛ.','совесть не поймать.','совесть снова сбежала','ну всё, я ушёл.','мяу.exe завершил игру']);
+      sound(210,.12,100);
+    }
   }
   function begin() {
-    if(running){finish();return;}stopSpeech();running=true;started=performance.now();previous=-1;rounds=0;lastRemark='';
+    if(running){finish();return;}stopSpeech();clearTargets();running=true;started=performance.now();previous=-1;rounds=0;misses=0;lastRemark='';
     start.textContent='остановить';start.setAttribute('aria-pressed','true');holes.forEach(b=>b.disabled=false);spawn();
   }
   start.addEventListener('click',begin);
