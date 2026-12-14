@@ -24,10 +24,10 @@ window.RELEASES = [
     presave:'https://muz.lc/safeharm' },                                                          // <- сюда ссылку на пресейв
 
   // --- популярное ---
-  { id:'oshibka', title:'я ошибка музыки', plays:2100000, file:'audio/ya-oshibka-muzyki.mp3' },
-  { id:'prygay', title:'ПРЫГАЙ', plays:1700000, file:'audio/prygay.mp3',
+  { id:'oshibka', title:'я ошибка музыки', plays:2400000, file:'audio/ya-oshibka-muzyki.mp3' },
+  { id:'prygay', title:'ПРЫГАЙ', plays:2000000, file:'audio/prygay.mp3',
     show:true, date:'2025-09-26', type:'сингл', cover:'covers/1840949420.jpg' },
-  { id:'tri',     title:'три буквы',       plays:300000,  file:'audio/tri-bukvy.m4a' },
+  { id:'tri',     title:'три буквы',       plays:1000000,  file:'audio/tri-bukvy.m4a' },
 
   // --- выбор артиста ---
   { id:'snova',   title:'СНОВА',      pick:true, file:'audio/snova.m4a' },
