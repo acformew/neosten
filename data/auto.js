@@ -1,5 +1,21 @@
 window.AUTO=[
  {
+  "id": "apple-6847326994",
+  "ids": [
+   "apple-6847326994"
+  ],
+  "title": "safeharm",
+  "type": "альбом",
+  "date": "2026-12-18",
+  "cover": "covers/apple-6847326994.jpg",
+  "links": {
+   "apple": "https://music.apple.com/ru/album/safeharm/6847326994?uo=4"
+  },
+  "srcs": [
+   "apple"
+  ]
+ },
+ {
   "id": "apple-6835430007",
   "ids": [
    "apple-6835430007",
