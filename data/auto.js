@@ -2,17 +2,20 @@ window.AUTO=[
  {
   "id": "apple-6847326994",
   "ids": [
-   "apple-6847326994"
+   "apple-6847326994",
+   "deezer-1169627512"
   ],
   "title": "safeharm",
   "type": "альбом",
   "date": "2026-12-18",
   "cover": "covers/apple-6847326994.jpg",
   "links": {
-   "apple": "https://music.apple.com/ru/album/safeharm/6847326994?uo=4"
+   "apple": "https://music.apple.com/ru/album/safeharm/6847326994?uo=4",
+   "deezer": "https://www.deezer.com/album/1169627512"
   },
   "srcs": [
-   "apple"
+   "apple",
+   "deezer"
   ]
  },
  {
