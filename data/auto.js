@@ -346,6 +346,22 @@ window.AUTO=[
   "src": "https://open.spotify.com/album/308TQDuBDKZBOFCHCwwd5x"
  },
  {
+  "id": "deezer-839976882",
+  "ids": [
+   "deezer-839976882"
+  ],
+  "title": "ОТМЕНА",
+  "type": "сингл",
+  "date": "2025-10-17",
+  "cover": "covers/deezer-839976882.jpg",
+  "links": {
+   "deezer": "https://www.deezer.com/album/839976882"
+  },
+  "srcs": [
+   "deezer"
+  ]
+ },
+ {
   "id": "apple-1847870244",
   "ids": [
    "apple-1847870244",
